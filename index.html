@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PHP — The Complete Notebook | Basics to Advanced</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@400;700&family=Patrick+Hand&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf3e3;
+    --paper-line:#e3d6b8;
+    --margin-red:#e08a8a;
+    --ink:#2b2a4c;
+    --ink-soft:#4a4870;
+    --pencil:#6b6b8f;
+
+    --c-basics:#3a86c8;   --c-basics-bg:#e7f1fb;
+    --c-flow:#2f9e5b;     --c-flow-bg:#e6f6ec;
+    --c-func:#d97b1e;     --c-func-bg:#fcecd9;
+    --c-array:#8a4fd1;    --c-array-bg:#f1e7fb;
+    --c-web:#d94f7c;      --c-web-bg:#fbe6ee;
+    --c-db:#1e9a97;       --c-db-bg:#e2f6f5;
+    --c-oop:#4a4fc4;      --c-oop-bg:#e9e9fb;
+    --c-ref:#b8860b;      --c-ref-bg:#fbf1d9;
+
+    --yellow:#ffe066; --green-hi:#c3f0ca; --pink-hi:#ffd1dc; --blue-hi:#cfe8ff;
+    --shadow: 2px 3px 0 rgba(43,42,76,0.15);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      repeating-linear-gradient(var(--paper) 0px, var(--paper) 33px, var(--paper-line) 34px);
+    color:var(--ink);
+    font-family:'Patrick Hand', cursive;
+    font-size:18px;
+    line-height:1.55;
+  }
+
+  /* ===== Spiral binding ===== */
+  .spiral{
+    position:fixed; left:0; top:0; bottom:0; width:34px;
+    background:linear-gradient(90deg,#d8cba3,#c9b98a);
+    z-index:50; box-shadow: 3px 0 6px rgba(0,0,0,0.12);
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:26px; padding-top:40px;
+  }
+  .spiral .ring{width:16px;height:16px;border-radius:50%;border:3px solid #8d7c4c;background:var(--paper);}
+
+  /* ===== Side tab navigation ===== */
+  .tabs{
+    position:fixed; left:34px; top:0; height:100vh; width:158px;
+    overflow-y:auto; padding:18px 8px 18px 10px; z-index:40;
+    background:rgba(250,243,227,0.0);
+  }
+  .tabs a{
+    display:block; text-decoration:none; font-family:'Kalam',cursive; font-weight:700;
+    font-size:14.5px; color:#fff; padding:8px 10px; margin-bottom:7px; border-radius:4px 10px 10px 4px;
+    box-shadow: var(--shadow); transform:translateX(0); transition:transform .12s ease;
+    border-left:6px solid rgba(0,0,0,0.15);
+  }
+  .tabs a:hover{transform:translateX(4px);}
+  .tabs a small{display:block; font-family:'Patrick Hand',cursive; font-weight:400; font-size:11px; opacity:.85;}
+
+  .tab-basics{background:var(--c-basics);} .tab-flow{background:var(--c-flow);}
+  .tab-func{background:var(--c-func);} .tab-array{background:var(--c-array);}
+  .tab-web{background:var(--c-web);} .tab-db{background:var(--c-db);}
+  .tab-oop{background:var(--c-oop);} .tab-ref{background:var(--c-ref);}
+
+  /* ===== Main content ===== */
+  main{margin-left:210px; padding:20px 42px 90px 34px; max-width:980px;}
+  @media (max-width:900px){
+    .spiral{display:none;}
+    .tabs{position:static; width:100%; height:auto; display:flex; flex-wrap:wrap; gap:6px; padding:10px;}
+    .tabs a{margin-bottom:0;}
+    main{margin-left:0; padding:16px;}
+  }
+
+  h1.title{
+    font-family:'Caveat',cursive; font-weight:700; font-size:74px; color:var(--ink);
+    margin:10px 0 0 0; line-height:1;
+  }
+  .subtitle{font-family:'Kalam',cursive; font-size:22px; color:var(--ink-soft); margin-top:6px;}
+  .cover-tag{
+    display:inline-block; margin-top:18px; background:var(--yellow); color:#3a2e00;
+    font-family:'Kalam',cursive; padding:6px 14px; transform:rotate(-2deg);
+    box-shadow:var(--shadow); border-radius:3px; font-size:15px;
+  }
+
+  hr.torn{
+    border:none; height:14px; margin:34px 0;
+    background: repeating-linear-gradient(-63deg, transparent, transparent 6px, var(--paper-line) 7px, transparent 8px);
+  }
+
+  section.chapter{padding-top:14px; scroll-margin-top:20px;}
+  .chapter-banner{
+    display:flex; align-items:center; gap:14px; padding:14px 20px; border-radius:10px;
+    margin-bottom:22px; box-shadow:var(--shadow); color:#fff;
+  }
+  .chapter-banner .num{font-family:'Caveat',cursive; font-size:44px; line-height:1;}
+  .chapter-banner h2{font-family:'Kalam',cursive; font-size:30px; margin:0;}
+  .chapter-banner p{margin:2px 0 0 0; font-size:14px; font-family:'Patrick Hand'; opacity:.92;}
+
+  .banner-basics{background:var(--c-basics);} .banner-flow{background:var(--c-flow);}
+  .banner-func{background:var(--c-func);} .banner-array{background:var(--c-array);}
+  .banner-web{background:var(--c-web);} .banner-db{background:var(--c-db);}
+  .banner-oop{background:var(--c-oop);} .banner-ref{background:var(--c-ref);}
+
+  .topic{margin:26px 0 30px 0;}
+  .topic h3{
+    font-family:'Kalam',cursive; font-size:23px; margin:0 0 6px 0; display:inline-block;
+    padding:1px 6px; border-radius:3px;
+  }
+  .th-basics{background:var(--c-basics-bg); color:var(--c-basics);} .th-flow{background:var(--c-flow-bg); color:var(--c-flow);}
+  .th-func{background:var(--c-func-bg); color:var(--c-func);} .th-array{background:var(--c-array-bg); color:var(--c-array);}
+  .th-web{background:var(--c-web-bg); color:var(--c-web);} .th-db{background:var(--c-db-bg); color:var(--c-db);}
+  .th-oop{background:var(--c-oop-bg); color:var(--c-oop);} .th-ref{background:var(--c-ref-bg); color:var(--c-ref);}
+
+  .topic p{margin:6px 0;}
+  .topic ul{margin:6px 0; padding-left:22px;}
+  .topic li{margin:3px 0;}
+
+  code, .inline-code{
+    font-family:'JetBrains Mono',monospace; background:#f0e6ce; padding:1px 6px; border-radius:4px;
+    font-size:0.86em; color:#7a3e00;
+  }
+
+  pre.code-card{
+    font-family:'JetBrains Mono',monospace; font-size:14px; background:#fffdf6; color:#20233d;
+    border:1px solid #e2d6b3; border-left:5px solid var(--pencil);
+    border-radius:6px; padding:14px 16px; overflow-x:auto; box-shadow:var(--shadow);
+    margin:10px 0 16px 0; position:relative; white-space:pre;
+  }
+  pre.code-card::before{
+    content:"code"; position:absolute; top:-11px; left:12px; background:var(--ink);
+    color:#fff; font-family:'Kalam',cursive; font-size:11px; padding:1px 9px; border-radius:8px;
+    letter-spacing:.5px;
+  }
+  .cmt{color:#8a8fa3; font-style:italic;}
+  .kw{color:#c2185b; font-weight:700;} .str{color:#2e7d32;} .fn{color:#1565c0;} .var{color:#e65100;}
+
+  .sticky{
+    background:var(--yellow); box-shadow:var(--shadow); border-radius:2px; padding:10px 14px;
+    margin:14px 0; transform:rotate(-0.6deg); font-family:'Kalam',cursive; font-size:15px; color:#3a2e00;
+  }
+  .sticky.pink{background:var(--pink-hi); transform:rotate(0.6deg); color:#5a1f33;}
+  .sticky.green{background:var(--green-hi); transform:rotate(-0.4deg); color:#1e4a24;}
+  .sticky.blue{background:var(--blue-hi); transform:rotate(0.5deg); color:#123a5c;}
+  .sticky b{font-weight:700;}
+
+  table.tbl{border-collapse:collapse; width:100%; margin:10px 0 18px 0; font-family:'Patrick Hand'; font-size:15.5px; background:#fffdf6; box-shadow:var(--shadow);}
+  table.tbl th{background:var(--ink); color:#fff; font-family:'Kalam'; text-align:left; padding:7px 10px; font-size:14px;}
+  table.tbl td{border-bottom:1px dashed #d8cba3; padding:6px 10px;}
+  table.tbl tr:last-child td{border-bottom:none;}
+
+  details.qa{
+    background:#fff; border:1.5px dashed var(--ink-soft); border-radius:8px; padding:8px 14px; margin:8px 0;
+  }
+  details.qa summary{font-family:'Kalam',cursive; cursor:pointer; font-size:15px; color:var(--ink);}
+  details.qa[open] summary{margin-bottom:6px;}
+  details.qa p{margin:4px 0; font-size:15px;}
+
+  .qa-block h4{font-family:'Kalam',cursive; margin:16px 0 4px 0; font-size:16px; color:var(--ink-soft); border-top:2px dotted var(--paper-line); padding-top:12px;}
+
+  .toc-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px 22px;}
+  @media(max-width:700px){.toc-grid{grid-template-columns:1fr;}}
+  .toc-grid a{color:var(--ink); text-decoration:none; font-family:'Kalam'; font-size:16px; border-bottom:1px dotted var(--paper-line); padding:5px 2px; display:block;}
+  .toc-grid a span.n{color:var(--pencil); margin-right:6px;}
+
+  .diagram-wrap{margin:16px 0 22px 0; text-align:center;}
+  .diagram-wrap svg{max-width:100%; height:auto;}
+  .diagram-cap{font-family:'Kalam'; font-size:13px; color:var(--pencil); margin-top:4px;}
+
+  .doodle-tag{
+    display:inline-block; font-family:'Caveat',cursive; font-weight:700; font-size:20px; color:var(--margin-red);
+    transform:rotate(-3deg); margin-left:8px;
+  }
+
+  footer.notebook{margin-top:60px; padding:20px 0 40px 0; text-align:center; font-family:'Kalam'; color:var(--pencil); font-size:14px;}
+
+  ::selection{background:var(--yellow);}
+</style>
+</head>
+<body>
+
+<div class="spiral">
+  <!-- rings repeated via CSS gap; add a bunch -->
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+</div>
+
+<nav class="tabs">
+  <a class="tab-basics" href="#ch1">1 · Getting Started<small>What is PHP, Setup</small></a>
+  <a class="tab-basics" href="#ch2">2 · Syntax Basics<small>Echo, Vars, Types</small></a>
+  <a class="tab-func" href="#ch3">3 · Operators<small>Arithmetic → Logical</small></a>
+  <a class="tab-flow" href="#ch4">4 · Control Flow<small>if / switch</small></a>
+  <a class="tab-flow" href="#ch5">5 · Loops<small>for, while, foreach</small></a>
+  <a class="tab-func" href="#ch6">6 · Functions<small>All types</small></a>
+  <a class="tab-array" href="#ch7">7 · Arrays<small>Index, Assoc, Multi</small></a>
+  <a class="tab-array" href="#ch8">8 · Scope & Includes<small>local/global</small></a>
+  <a class="tab-web" href="#ch9">9 · PHP + HTML Forms<small>GET / POST</small></a>
+  <a class="tab-web" href="#ch10">10 · Cookies & Session<small>state mgmt</small></a>
+  <a class="tab-web" href="#ch11">11 · Files, JSON, Date<small>utility PHP</small></a>
+  <a class="tab-db" href="#ch12">12 · MySQL Basics<small>DB & tables</small></a>
+  <a class="tab-db" href="#ch13">13 · PHP + MySQL<small>MySQLi / PDO</small></a>
+  <a class="tab-oop" href="#ch14">14 · OOP Core<small>class → interface</small></a>
+  <a class="tab-oop" href="#ch15">15 · OOP Advanced<small>magic methods</small></a>
+  <a class="tab-ref" href="#ch16">16 · Quick Reference<small>cheat tables</small></a>
+</nav>
+
+<main>
+
+<!-- ===================== COVER ===================== -->
+<section id="cover">
+  <h1 class="title">PHP.</h1>
+  <div class="subtitle">The Complete Notebook — Basic to Advanced 🖊️</div>
+  <span class="cover-tag">handwritten-style study notes · with diagrams · interview-ready</span>
+
+  <div class="sticky blue" style="max-width:640px; margin-top:26px;">
+    <b>How to use this notebook:</b> colored tabs on the left = chapters. Click any tab to jump straight there.
+    Yellow/pink sticky notes = things to remember. Dashed boxes = interview Q&amp;A. Code cards = ready-to-run PHP.
+  </div>
+</section>
+
+<hr class="torn">
+
+<!-- ===================== TABLE OF CONTENTS ===================== -->
+<section id="toc">
+  <div class="chapter-banner banner-ref">
+    <div class="num">☰</div>
+    <div><h2>Table of Contents</h2><p>16 chapters, basics → advanced, database & OOP included</p></div>
+  </div>
+  <div class="toc-grid">
+    <a href="#ch1"><span class="n">01</span>Getting Started with PHP</a>
+    <a href="#ch2"><span class="n">02</span>Syntax Basics — Echo, Variables, Data Types, Constants</a>
+    <a href="#ch3"><span class="n">03</span>Operators</a>
+    <a href="#ch4"><span class="n">04</span>Control Flow — if / else / switch</a>
+    <a href="#ch5"><span class="n">05</span>Loops — for / while / foreach</a>
+    <a href="#ch6"><span class="n">06</span>Functions</a>
+    <a href="#ch7"><span class="n">07</span>Arrays</a>
+    <a href="#ch8"><span class="n">08</span>Scope & File Includes</a>
+    <a href="#ch9"><span class="n">09</span>PHP + HTML Forms (GET/POST)</a>
+    <a href="#ch10"><span class="n">10</span>Cookies & Sessions</a>
+    <a href="#ch11"><span class="n">11</span>Files, JSON, Date &amp; Time</a>
+    <a href="#ch12"><span class="n">12</span>MySQL Basics</a>
+    <a href="#ch13"><span class="n">13</span>PHP + MySQL (MySQLi &amp; PDO)</a>
+    <a href="#ch14"><span class="n">14</span>OOP — Core Concepts</a>
+    <a href="#ch15"><span class="n">15</span>OOP — Advanced (Magic Methods+)</a>
+    <a href="#ch16"><span class="n">16</span>Quick Reference Cheat-Tables</a>
+  </div>
+</section>
+
+<hr class="torn">
+
+<!-- ===================== CHAPTER 1 ===================== -->
+<section class="chapter" id="ch1">
+  <div class="chapter-banner banner-basics">
+    <div class="num">01</div>
+    <div><h2>Getting Started with PHP</h2><p>What PHP is, how it runs, and your first script</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-basics">What is PHP?</h3>
+    <p>PHP = <b>H</b>ypertext <b>P</b>reprocessor. It's a <b>server-side scripting language</b> used to build dynamic web applications and websites.</p>
+    <ul>
+      <li>Interpreted language — code runs line by line, no separate compile step.</li>
+      <li>Runs on the <b>server</b>, then sends plain HTML to the browser.</li>
+      <li>Free, open-source, and works with almost every OS and web server.</li>
+    </ul>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-basics">Server-side vs Client-side</h3>
+    <table class="tbl">
+      <tr><th>Server-side (PHP)</th><th>Client-side (JS)</th></tr>
+      <tr><td>Executes on the web server</td><td>Executes in the browser</td></tr>
+      <tr><td>Source code hidden from users</td><td>Source code visible to users</td></tr>
+      <tr><td>Talks to databases, files, sessions</td><td>Handles UI interactivity</td></tr>
+    </table>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="55" width="150" height="70" rx="10" fill="#cfe8ff" stroke="#3a86c8" stroke-width="2"/>
+      <text x="85" y="85" text-anchor="middle" font-family="Kalam" font-size="15" fill="#123a5c">Browser</text>
+      <text x="85" y="105" text-anchor="middle" font-family="Patrick Hand" font-size="12" fill="#123a5c">requests page.php</text>
+
+      <path d="M165 90 H255" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow1)"/>
+
+      <rect x="260" y="20" width="200" height="150" rx="10" fill="#fcecd9" stroke="#d97b1e" stroke-width="2"/>
+      <text x="360" y="45" text-anchor="middle" font-family="Kalam" font-size="15" fill="#7a3e00">Web Server</text>
+      <rect x="278" y="58" width="164" height="45" rx="6" fill="#fff" stroke="#d97b1e"/>
+      <text x="360" y="84" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#7a3e00">PHP Engine runs code</text>
+      <rect x="278" y="112" width="164" height="42" rx="6" fill="#fff" stroke="#d97b1e"/>
+      <text x="360" y="137" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#7a3e00">Talks to MySQL / files</text>
+
+      <path d="M465 95 H555" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow1)"/>
+
+      <rect x="560" y="55" width="150" height="70" rx="10" fill="#e6f6ec" stroke="#2f9e5b" stroke-width="2"/>
+      <text x="635" y="85" text-anchor="middle" font-family="Kalam" font-size="15" fill="#1e4a24">Browser</text>
+      <text x="635" y="105" text-anchor="middle" font-family="Patrick Hand" font-size="12" fill="#1e4a24">gets pure HTML</text>
+
+      <defs><marker id="arrow1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2a4c"/></marker></defs>
+    </svg>
+    <div class="diagram-cap">Fig 1.1 — Why you can never "View Source" and see PHP: the server strips it away and only HTML travels to the browser.</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-basics">Install & Run (XAMPP)</h3>
+    <ul>
+      <li>Download & install <b>XAMPP</b> (bundles Apache + PHP + MySQL).</li>
+      <li>Start <b>Apache</b> and <b>MySQL</b> from the XAMPP control panel.</li>
+      <li>Put your project inside <code>htdocs</code> folder.</li>
+      <li>Open browser → <code>http://localhost/your-folder/file.php</code></li>
+    </ul>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-basics">Your First Script</h3>
+    <p>4 steps: <b>1)</b> create a <code>.php</code> file → <b>2)</b> open a PHP tag → <b>3)</b> write code → <b>4)</b> view it in the browser.</p>
+    <pre class="code-card"><span class="kw">&lt;?php</span>
+    <span class="fn">echo</span> <span class="str">"Hello, PHP World!"</span>;
+<span class="kw">?&gt;</span></pre>
+    <div class="sticky">📌 A PHP file can mix HTML and PHP freely — anything outside <code>&lt;?php ?&gt;</code> is sent as plain HTML.</div>
+  </div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary>Is PHP compiled or interpreted?</summary><p>Interpreted — read and executed line-by-line by the Zend engine at request time (though it's compiled to bytecode internally first).</p></details>
+    <details class="qa"><summary>Why can't we see PHP code by "View Source" in the browser?</summary><p>Because PHP executes entirely on the server; only the resulting HTML output is sent to the client.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 2 ===================== -->
+<section class="chapter" id="ch2">
+  <div class="chapter-banner banner-basics">
+    <div class="num">02</div>
+    <div><h2>Syntax Basics</h2><p>Echo, Variables, Data Types, Constants, Comments</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-basics">Echo & Print</h3>
+    <p><code>echo</code> outputs one or more strings to the page. It's a language construct, not a function — no parentheses needed, and it's case-insensitive (<code>echo</code>, <code>ECHO</code>, <code>Echo</code> all work).</p>
+    <pre class="code-card"><span class="kw">&lt;?php</span>
+    <span class="fn">echo</span> <span class="str">"Single line"</span>;
+    <span class="fn">echo</span> <span class="str">"Multiple, "</span>, <span class="str">"values, "</span>, <span class="str">"one echo"</span>;
+    <span class="fn">echo</span> <span class="str">"Line break here &lt;br&gt;"</span>; <span class="cmt">// HTML break tag</span>
+    <span class="fn">echo</span> <span class="str">"Line break here \n"</span>;   <span class="cmt">// visible in raw text/source</span>
+<span class="kw">?&gt;</span></pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-basics">Variables</h3>
+    <p>A variable is a named storage location that can hold any kind of data — used so the same value can be reused/displayed in many places without retyping it.</p>
+    <div class="sticky">📌 <b>Variable Rules:</b> starts with <code>$</code> → must start with a letter or underscore (never a number) → only letters, numbers, underscores allowed → no spaces/special chars → case-sensitive (<code>$name</code>, <code>$Name</code>, <code>$NAME</code> are 3 different variables!)</div>
+    <pre class="code-card"><span class="kw">&lt;?php</span>
+    <span class="var">$name</span> = <span class="str">"Anil"</span>;
+    <span class="var">$age</span>  = <span class="fn">25</span>;
+    <span class="fn">echo</span> <span class="str">"My name is $name"</span>; <span class="cmt">// variables parse inside double quotes</span>
+<span class="kw">?&gt;</span></pre>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg">
+      <text x="20" y="30" font-family="Kalam" font-size="16" fill="#123a5c">$user_name1</text>
+      <path d="M20 40 h95" stroke="#2f9e5b" stroke-width="3"/>
+      <text x="20" y="58" font-family="Patrick Hand" font-size="12" fill="#2f9e5b">✔ valid — letter start, underscore, digits ok</text>
+
+      <text x="330" y="30" font-family="Kalam" font-size="16" fill="#8a2d2d">1name</text>
+      <path d="M330 40 h50" stroke="#c0392b" stroke-width="3"/>
+      <text x="330" y="58" font-family="Patrick Hand" font-size="12" fill="#c0392b">✘ invalid — can't start with a number</text>
+
+      <text x="20" y="98" font-family="Kalam" font-size="16" fill="#8a2d2d">$user-name</text>
+      <path d="M20 108 h90" stroke="#c0392b" stroke-width="3"/>
+      <text x="20" y="126" font-family="Patrick Hand" font-size="12" fill="#c0392b">✘ invalid — hyphen is a special character</text>
+
+      <text x="330" y="98" font-family="Kalam" font-size="16" fill="#123a5c">$_temp</text>
+      <path d="M330 108 h60" stroke="#2f9e5b" stroke-width="3"/>
+      <text x="330" y="126" font-family="Patrick Hand" font-size="12" fill="#2f9e5b">✔ valid — underscore start is fine</text>
+    </svg>
+    <div class="diagram-cap">Fig 2.1 — Variable naming rules at a glance</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-basics">Data Types</h3>
+    <p>PHP is loosely typed — you don't declare a type, PHP figures it out. 8 core types:</p>
+    <table class="tbl">
+      <tr><th>Type</th><th>Example</th><th>Notes</th></tr>
+      <tr><td>String</td><td><code>"hello"</code></td><td>Text, in single or double quotes</td></tr>
+      <tr><td>Integer</td><td><code>42</code></td><td>Whole numbers</td></tr>
+      <tr><td>Float (double)</td><td><code>3.14</code></td><td>Decimal numbers</td></tr>
+      <tr><td>Boolean</td><td><code>true / false</code></td><td>Logical values</td></tr>
+      <tr><td>Array</td><td><code>[1,2,3]</code></td><td>Ordered collection of values</td></tr>
+      <tr><td>Object</td><td><code>new Car()</code></td><td>Instance of a class</td></tr>
+      <tr><td>NULL</td><td><code>null</code></td><td>No value assigned</td></tr>
+      <tr><td>Resource</td><td>DB / file handle</td><td>Reference to an external resource</td></tr>
+    </table>
+    <p>Check a type anytime with <code>gettype($var)</code> or <code>var_dump($var)</code>.</p>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-basics">Constants</h3>
+    <p>A constant is like a variable that <b>can't change</b> once set. No <code>$</code> sign, conventionally UPPERCASE.</p>
+    <pre class="code-card"><span class="kw">&lt;?php</span>
+    <span class="fn">define</span>(<span class="str">"SITE_NAME"</span>, <span class="str">"MyApp"</span>);   <span class="cmt">// way 1: function</span>
+    <span class="kw">const</span> VERSION = <span class="str">"1.0"</span>;            <span class="cmt">// way 2: keyword</span>
+    <span class="fn">echo</span> SITE_NAME . <span class="str">" v"</span> . VERSION;
+<span class="kw">?&gt;</span></pre>
+    <table class="tbl">
+      <tr><th>Constant</th><th>Variable</th></tr>
+      <tr><td>No <code>$</code> prefix</td><td>Starts with <code>$</code></td></tr>
+      <tr><td>Value fixed after definition</td><td>Value can change</td></tr>
+      <tr><td>Global scope automatically</td><td>Scoped to where it's declared</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-basics">Comments</h3>
+    <pre class="code-card"><span class="cmt">// single line comment</span>
+<span class="cmt"># also single line (shell style)</span>
+<span class="cmt">/* multi
+   line comment */</span></pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-basics">Displaying Errors</h3>
+    <p>During development, turn errors ON so bugs are visible. In production, turn them OFF (log instead) so users never see sensitive info.</p>
+    <pre class="code-card"><span class="cmt">// in php.ini</span>
+display_errors = On
+<span class="cmt">// or at runtime, top of file</span>
+<span class="kw">&lt;?php</span> <span class="fn">ini_set</span>(<span class="str">'display_errors'</span>, <span class="fn">1</span>); <span class="fn">error_reporting</span>(E_ALL); <span class="kw">?&gt;</span></pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-basics">Mixing PHP & HTML</h3>
+    <pre class="code-card">&lt;!DOCTYPE html&gt;
+&lt;body&gt;
+  &lt;h1&gt;&lt;?php <span class="fn">echo</span> <span class="str">"Welcome!"</span>; ?&gt;&lt;/h1&gt;
+  &lt;p style="color: &lt;?php <span class="fn">echo</span> <span class="var">$color</span>; ?&gt;"&gt;Styled text&lt;/p&gt;
+&lt;/body&gt;</pre>
+  </div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary>Why are PHP variables considered "smarter" than in some other languages?</summary><p>No type declaration needed — PHP is dynamically/loosely typed and infers the type automatically from the assigned value.</p></details>
+    <details class="qa"><summary>Difference between <code>define()</code> and <code>const</code>?</summary><p><code>const</code> is evaluated at compile time and works only at the top level (not inside conditionals); <code>define()</code> is evaluated at runtime and can be conditional.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 3 ===================== -->
+<section class="chapter" id="ch3">
+  <div class="chapter-banner banner-func">
+    <div class="num">03</div>
+    <div><h2>Operators</h2><p>Symbols that perform actions on values</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">Arithmetic Operators</h3>
+    <table class="tbl">
+      <tr><th>Op</th><th>Name</th><th>Example</th></tr>
+      <tr><td><code>+</code></td><td>Addition</td><td><code>5 + 2 → 7</code></td></tr>
+      <tr><td><code>-</code></td><td>Subtraction</td><td><code>5 - 2 → 3</code></td></tr>
+      <tr><td><code>*</code></td><td>Multiplication</td><td><code>5 * 2 → 10</code></td></tr>
+      <tr><td><code>/</code></td><td>Division</td><td><code>5 / 2 → 2.5</code></td></tr>
+      <tr><td><code>%</code></td><td>Modulus</td><td><code>5 % 2 → 1</code></td></tr>
+      <tr><td><code>**</code></td><td>Exponentiation</td><td><code>5 ** 2 → 25</code></td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">Assignment Operators</h3>
+    <table class="tbl">
+      <tr><th>Op</th><th>Meaning</th></tr>
+      <tr><td><code>=</code></td><td>Assign</td></tr>
+      <tr><td><code>+=</code></td><td><code>$x += 5</code> same as <code>$x = $x + 5</code></td></tr>
+      <tr><td><code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code></td><td>Shorthand for the arithmetic equivalent</td></tr>
+      <tr><td><code>.=</code></td><td>Append to a string</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">Comparison Operators</h3>
+    <table class="tbl">
+      <tr><th>Op</th><th>Meaning</th></tr>
+      <tr><td><code>==</code></td><td>Equal (value only, loose)</td></tr>
+      <tr><td><code>===</code></td><td>Identical (value <b>and</b> type, strict)</td></tr>
+      <tr><td><code>!=</code> / <code>&lt;&gt;</code></td><td>Not equal</td></tr>
+      <tr><td><code>!==</code></td><td>Not identical</td></tr>
+      <tr><td><code>&gt; &lt; &gt;= &lt;=</code></td><td>Greater / less than (or equal)</td></tr>
+      <tr><td><code>&lt;=&gt;</code></td><td>Spaceship — returns -1, 0, or 1</td></tr>
+    </table>
+    <div class="sticky pink">📌 <code>"5" == 5</code> → <b>true</b> (loose, converts type) but <code>"5" === 5</code> → <b>false</b> (strict, type differs). Always prefer <code>===</code> to avoid bugs!</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">Increment / Decrement</h3>
+    <table class="tbl">
+      <tr><th>Op</th><th>Meaning</th></tr>
+      <tr><td><code>++$x</code></td><td>Pre-increment: add 1, then return</td></tr>
+      <tr><td><code>$x++</code></td><td>Post-increment: return, then add 1</td></tr>
+      <tr><td><code>--$x</code> / <code>$x--</code></td><td>Same idea, subtracting 1</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">Logical Operators</h3>
+    <p>Combine two or more expressions/conditions into one.</p>
+    <table class="tbl">
+      <tr><th>Op</th><th>Word form</th><th>Meaning</th></tr>
+      <tr><td><code>&&</code></td><td><code>and</code></td><td>True only if both sides are true</td></tr>
+      <tr><td><code>||</code></td><td><code>or</code></td><td>True if either side is true</td></tr>
+      <tr><td><code>!</code></td><td>—</td><td>Reverses true/false</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">String Operators</h3>
+    <pre class="code-card"><span class="var">$first</span> = <span class="str">"Hello"</span>;
+    <span class="var">$msg</span> = <span class="var">$first</span> . <span class="str">" World"</span>;  <span class="cmt">// . concatenates</span>
+    <span class="var">$msg</span> .= <span class="str">"!"</span>;               <span class="cmt">// .= appends in place</span>
+    <span class="fn">echo</span> <span class="str">"Result: $msg"</span>;      <span class="cmt">// variables inside "..." are auto-parsed</span></pre>
+  </div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary><code>==</code> vs <code>===</code>?</summary><p><code>==</code> compares only values (type-juggling happens); <code>===</code> compares value <b>and</b> type — no conversion.</p></details>
+    <details class="qa"><summary>What does the spaceship operator <code>&lt;=&gt;</code> return?</summary><p>-1 if left &lt; right, 0 if equal, 1 if left &gt; right. Handy inside <code>usort()</code> callbacks.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 4 ===================== -->
+<section class="chapter" id="ch4">
+  <div class="chapter-banner banner-flow">
+    <div class="num">04</div>
+    <div><h2>Control Flow</h2><p>if · else · elseif · switch</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-flow">Conditional Statements</h3>
+    <p>Let your code make decisions — run different blocks depending on whether a condition is true or false.</p>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-flow">if condition</h3>
+    <pre class="code-card"><span class="kw">if</span> (<span class="var">$age</span> &gt;= <span class="fn">18</span>) {
+    <span class="fn">echo</span> <span class="str">"You can vote"</span>;
+}</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-flow">if / else</h3>
+    <pre class="code-card"><span class="kw">if</span> (<span class="var">$marks</span> &gt;= <span class="fn">40</span>) {
+    <span class="fn">echo</span> <span class="str">"Pass"</span>;
+} <span class="kw">else</span> {
+    <span class="fn">echo</span> <span class="str">"Fail"</span>;
+}</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-flow">else if / elseif</h3>
+    <pre class="code-card"><span class="kw">if</span> (<span class="var">$marks</span> &gt;= <span class="fn">90</span>) {
+    <span class="fn">echo</span> <span class="str">"Grade A"</span>;
+} <span class="kw">elseif</span> (<span class="var">$marks</span> &gt;= <span class="fn">75</span>) {
+    <span class="fn">echo</span> <span class="str">"Grade B"</span>;
+} <span class="kw">else</span> {
+    <span class="fn">echo</span> <span class="str">"Grade C"</span>;
+}</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-flow">switch statement</h3>
+    <p>Cleaner than many <code>elseif</code> chains when comparing one variable against many fixed values.</p>
+    <pre class="code-card"><span class="kw">switch</span> (<span class="var">$day</span>) {
+    <span class="kw">case</span> <span class="fn">1</span>: <span class="fn">echo</span> <span class="str">"Monday"</span>; <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="fn">2</span>: <span class="fn">echo</span> <span class="str">"Tuesday"</span>; <span class="kw">break</span>;
+    <span class="kw">default</span>: <span class="fn">echo</span> <span class="str">"Another day"</span>;
+}</pre>
+    <div class="sticky">📌 Never forget <code>break;</code> — without it, PHP "falls through" to the next case automatically!</div>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="230,10 330,55 230,100 130,55" fill="#e6f6ec" stroke="#2f9e5b" stroke-width="2"/>
+      <text x="230" y="58" text-anchor="middle" font-family="Kalam" font-size="13" fill="#1e4a24">condition?</text>
+      <path d="M230 100 V140" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow2)"/>
+      <text x="245" y="120" font-family="Patrick Hand" font-size="12" fill="#1e4a24">true</text>
+      <rect x="160" y="140" width="140" height="40" rx="8" fill="#c3f0ca" stroke="#2f9e5b"/>
+      <text x="230" y="164" text-anchor="middle" font-family="JetBrains Mono" font-size="11">run if-block</text>
+
+      <path d="M330 55 H420" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow2)"/>
+      <text x="340" y="45" font-family="Patrick Hand" font-size="12" fill="#8a2d2d">false</text>
+      <rect x="420" y="35" width="130" height="40" rx="8" fill="#ffd1dc" stroke="#d94f7c"/>
+      <text x="485" y="59" text-anchor="middle" font-family="JetBrains Mono" font-size="11">run else-block</text>
+      <defs><marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2a4c"/></marker></defs>
+    </svg>
+    <div class="diagram-cap">Fig 4.1 — if / else decision flow</div>
+  </div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary>What happens if you forget <code>break</code> in a switch case?</summary><p>Execution "falls through" into the next case's code, continuing until it hits a <code>break</code> or the switch ends.</p></details>
+    <details class="qa"><summary>Can <code>switch</code> compare strings?</summary><p>Yes — <code>switch</code> uses loose comparison (<code>==</code>) by default, so it works with strings, numbers, and more.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 5 ===================== -->
+<section class="chapter" id="ch5">
+  <div class="chapter-banner banner-flow">
+    <div class="num">05</div>
+    <div><h2>Loops</h2><p>Run the same code again and again</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-flow">Why Loops?</h3>
+    <ul>
+      <li>Display a series of numbers</li>
+      <li>Show a list of users / products</li>
+      <li>Build a table of data automatically</li>
+    </ul>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-flow">for loop</h3>
+    <p>Best when you know exactly how many times to repeat. 3 parts: start, condition, step.</p>
+    <pre class="code-card"><span class="kw">for</span> (<span class="var">$i</span> = <span class="fn">1</span>; <span class="var">$i</span> &lt;= <span class="fn">5</span>; <span class="var">$i</span>++) {
+    <span class="fn">echo</span> <span class="str">"Number: $i &lt;br&gt;"</span>;
+}
+<span class="cmt">// Multiplication table of 5</span>
+<span class="kw">for</span> (<span class="var">$i</span> = <span class="fn">1</span>; <span class="var">$i</span> &lt;= <span class="fn">10</span>; <span class="var">$i</span>++) {
+    <span class="fn">echo</span> <span class="str">"5 x $i = "</span> . (<span class="fn">5</span> * <span class="var">$i</span>) . <span class="str">"&lt;br&gt;"</span>;
+}</pre>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="20" width="140" height="40" rx="8" fill="#c3f0ca" stroke="#2f9e5b"/>
+      <text x="90" y="44" text-anchor="middle" font-family="JetBrains Mono" font-size="11">$i = 1 (start)</text>
+      <path d="M90 60 V90" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow3)"/>
+      <polygon points="90,90 170,125 90,160 10,125" fill="#e6f6ec" stroke="#2f9e5b" stroke-width="2"/>
+      <text x="90" y="129" text-anchor="middle" font-family="Kalam" font-size="12">$i &lt;= 5 ?</text>
+      <path d="M170 125 H280" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow3)"/>
+      <text x="185" y="115" font-family="Patrick Hand" font-size="11" fill="#1e4a24">yes</text>
+      <rect x="280" y="105" width="120" height="40" rx="8" fill="#cfe8ff" stroke="#3a86c8"/>
+      <text x="340" y="129" text-anchor="middle" font-family="JetBrains Mono" font-size="11">echo $i</text>
+      <path d="M400 125 H460 V60 H160" stroke="#2b2a4c" stroke-width="2" fill="none" marker-end="url(#arrow3)"/>
+      <text x="410" y="70" font-family="Patrick Hand" font-size="11" fill="#7a3e00">$i++ (step) → back up</text>
+      <path d="M90 160 V190" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow3)"/>
+      <text x="105" y="175" font-family="Patrick Hand" font-size="11" fill="#8a2d2d">no</text>
+      <rect x="30" y="190" width="120" height="1" fill="none"/>
+      <text x="20" y="205" font-family="Kalam" font-size="13" fill="#8a2d2d">exit loop →</text>
+      <defs><marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2a4c"/></marker></defs>
+    </svg>
+    <div class="diagram-cap">Fig 5.1 — for-loop anatomy: start → test → body → step → repeat</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-flow">while loop</h3>
+    <p>Repeats <b>while</b> a condition stays true — used when you don't know the exact number of iterations in advance.</p>
+    <pre class="code-card"><span class="var">$i</span> = <span class="fn">1</span>;
+<span class="kw">while</span> (<span class="var">$i</span> &lt;= <span class="fn">5</span>) {
+    <span class="fn">echo</span> <span class="var">$i</span>;
+    <span class="var">$i</span>++;
+}</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-flow">do-while loop</h3>
+    <p>Same as <code>while</code>, but runs the body <b>at least once</b> — the condition is checked <i>after</i> the first run.</p>
+    <pre class="code-card"><span class="var">$i</span> = <span class="fn">1</span>;
+<span class="kw">do</span> {
+    <span class="fn">echo</span> <span class="var">$i</span>;
+    <span class="var">$i</span>++;
+} <span class="kw">while</span> (<span class="var">$i</span> &lt;= <span class="fn">5</span>);</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-flow">break & continue</h3>
+    <table class="tbl">
+      <tr><th>Keyword</th><th>Effect</th></tr>
+      <tr><td><code>break</code></td><td>Exits the loop immediately, completely</td></tr>
+      <tr><td><code>continue</code></td><td>Skips the rest of the current iteration, moves to the next</td></tr>
+    </table>
+    <pre class="code-card"><span class="kw">for</span> (<span class="var">$i</span> = <span class="fn">1</span>; <span class="var">$i</span> &lt;= <span class="fn">10</span>; <span class="var">$i</span>++) {
+    <span class="kw">if</span> (<span class="var">$i</span> == <span class="fn">5</span>) <span class="kw">break</span>;      <span class="cmt">// stop entirely at 5</span>
+    <span class="kw">if</span> (<span class="var">$i</span> % <span class="fn">2</span> == <span class="fn">0</span>) <span class="kw">continue</span>; <span class="cmt">// skip even numbers</span>
+    <span class="fn">echo</span> <span class="var">$i</span>;
+}</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-flow">Nested loops</h3>
+    <p>A loop inside another loop — the inner loop completes fully for every single iteration of the outer loop. Common for grids, tables, patterns.</p>
+    <pre class="code-card"><span class="kw">for</span> (<span class="var">$i</span> = <span class="fn">1</span>; <span class="var">$i</span> &lt;= <span class="fn">3</span>; <span class="var">$i</span>++) {
+    <span class="kw">for</span> (<span class="var">$j</span> = <span class="fn">1</span>; <span class="var">$j</span> &lt;= <span class="fn">3</span>; <span class="var">$j</span>++) {
+        <span class="fn">echo</span> <span class="str">"($i,$j) "</span>;
+    }
+    <span class="fn">echo</span> <span class="str">"&lt;br&gt;"</span>;
+}</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-flow">goto statement</h3>
+    <p>Jumps execution to a labeled point. Rarely used in modern PHP — loops/functions are almost always cleaner.</p>
+    <pre class="code-card"><span class="var">$i</span> = <span class="fn">0</span>;
+start:
+<span class="var">$i</span>++;
+<span class="fn">echo</span> <span class="var">$i</span>;
+<span class="kw">if</span> (<span class="var">$i</span> &lt; <span class="fn">3</span>) <span class="kw">goto</span> start;</pre>
+  </div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary>Difference between <code>while</code> and <code>do-while</code>?</summary><p><code>while</code> checks the condition before running the body (may run 0 times); <code>do-while</code> checks after, so the body always runs at least once.</p></details>
+    <details class="qa"><summary>Does <code>break</code> inside a nested loop exit both loops?</summary><p>No — by default it exits only the innermost loop. Use <code>break 2;</code> to exit two levels.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 6 ===================== -->
+<section class="chapter" id="ch6">
+  <div class="chapter-banner banner-func">
+    <div class="num">06</div>
+    <div><h2>Functions</h2><p>Reusable blocks of code</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">What & Why</h3>
+    <p>A function is a named block of code built for one specific job — write once, call as many times as you want. Keeps code DRY (Don't Repeat Yourself).</p>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">Basic function</h3>
+    <pre class="code-card"><span class="kw">function</span> <span class="fn">greet</span>() {
+    <span class="fn">echo</span> <span class="str">"Hello there!"</span>;
+}
+<span class="fn">greet</span>(); <span class="cmt">// call it</span></pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">Parameterized function</h3>
+    <p>Parameters let you pass different data into the same function each time it's called.</p>
+    <pre class="code-card"><span class="kw">function</span> <span class="fn">greet</span>(<span class="var">$name</span>) {
+    <span class="fn">echo</span> <span class="str">"Hello, $name!"</span>;
+}
+<span class="fn">greet</span>(<span class="str">"Anil"</span>);
+<span class="fn">greet</span>(<span class="str">"Priya"</span>);</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">Function with return</h3>
+    <p><code>return</code> sends a value back to the caller (and immediately ends the function) instead of just printing it.</p>
+    <pre class="code-card"><span class="kw">function</span> <span class="fn">add</span>(<span class="var">$a</span>, <span class="var">$b</span>) {
+    <span class="kw">return</span> <span class="var">$a</span> + <span class="var">$b</span>;
+}
+<span class="var">$sum</span> = <span class="fn">add</span>(<span class="fn">4</span>, <span class="fn">5</span>);
+<span class="fn">echo</span> <span class="var">$sum</span>; <span class="cmt">// 9</span></pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">Default parameters</h3>
+    <pre class="code-card"><span class="kw">function</span> <span class="fn">greet</span>(<span class="var">$name</span> = <span class="str">"Guest"</span>) {
+    <span class="fn">echo</span> <span class="str">"Hello, $name!"</span>;
+}
+<span class="fn">greet</span>();          <span class="cmt">// Hello, Guest!</span>
+<span class="fn">greet</span>(<span class="str">"Ravi"</span>);   <span class="cmt">// Hello, Ravi!</span></pre>
+    <div class="sticky">📌 Parameters with defaults must come <b>after</b> required parameters in the list.</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">Nested function</h3>
+    <p>A function defined inside another — it doesn't exist until the outer function actually runs once.</p>
+    <pre class="code-card"><span class="kw">function</span> <span class="fn">outer</span>() {
+    <span class="kw">function</span> <span class="fn">inner</span>() { <span class="fn">echo</span> <span class="str">"I'm inner"</span>; }
+    <span class="fn">inner</span>();
+}
+<span class="fn">outer</span>();</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">Variable function</h3>
+    <p>Store a function's name in a variable, then call the variable with <code>()</code> — enables dynamic function calls.</p>
+    <pre class="code-card"><span class="kw">function</span> <span class="fn">sayHi</span>() { <span class="fn">echo</span> <span class="str">"Hi!"</span>; }
+<span class="var">$fn</span> = <span class="str">"sayHi"</span>;
+<span class="var">$fn</span>(); <span class="cmt">// calls sayHi()</span></pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-func">Anonymous function (closure)</h3>
+    <pre class="code-card"><span class="var">$square</span> = <span class="kw">function</span>(<span class="var">$n</span>) { <span class="kw">return</span> <span class="var">$n</span> * <span class="var">$n</span>; };
+<span class="fn">echo</span> <span class="var">$square</span>(<span class="fn">5</span>); <span class="cmt">// 25</span>
+
+<span class="cmt">// arrow function (short form, PHP 7.4+)</span>
+<span class="var">$square2</span> = <span class="kw">fn</span>(<span class="var">$n</span>) =&gt; <span class="var">$n</span> * <span class="var">$n</span>;</pre>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 640 130" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="15" width="130" height="90" rx="8" fill="#fcecd9" stroke="#d97b1e" stroke-width="2"/>
+      <text x="75" y="45" text-anchor="middle" font-family="Kalam" font-size="13">function</text>
+      <text x="75" y="65" text-anchor="middle" font-family="JetBrains Mono" font-size="11">name(...)</text>
+      <text x="75" y="90" text-anchor="middle" font-family="Patrick Hand" font-size="11">the label</text>
+
+      <path d="M140 60 H200" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow4)"/>
+      <rect x="200" y="15" width="140" height="90" rx="8" fill="#fff3e0" stroke="#d97b1e" stroke-width="2"/>
+      <text x="270" y="45" text-anchor="middle" font-family="Kalam" font-size="13">Parameters</text>
+      <text x="270" y="65" text-anchor="middle" font-family="JetBrains Mono" font-size="11">($a, $b=1)</text>
+      <text x="270" y="90" text-anchor="middle" font-family="Patrick Hand" font-size="11">inputs it needs</text>
+
+      <path d="M340 60 H400" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow4)"/>
+      <rect x="400" y="15" width="130" height="90" rx="8" fill="#fdebd0" stroke="#d97b1e" stroke-width="2"/>
+      <text x="465" y="45" text-anchor="middle" font-family="Kalam" font-size="13">Body { }</text>
+      <text x="465" y="65" text-anchor="middle" font-family="Patrick Hand" font-size="11">logic runs</text>
+      <text x="465" y="85" text-anchor="middle" font-family="Patrick Hand" font-size="11">here</text>
+
+      <path d="M530 60 H590" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow4)"/>
+      <rect x="590" y="30" width="45" height="60" rx="8" fill="#c3f0ca" stroke="#2f9e5b" stroke-width="2"/>
+      <text x="612" y="65" text-anchor="middle" font-family="Kalam" font-size="12">return</text>
+      <defs><marker id="arrow4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2a4c"/></marker></defs>
+    </svg>
+    <div class="diagram-cap">Fig 6.1 — Anatomy of a function</div>
+  </div>
+
+  <div class="sticky green">📌 <b>10 handy built-in functions:</b> <code>strlen()</code>, <code>strtolower()</code>, <code>strtoupper()</code>, <code>trim()</code>, <code>str_replace()</code>, <code>count()</code>, <code>in_array()</code>, <code>sort()</code>, <code>implode()</code>, <code>explode()</code></div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary>Difference between <code>echo</code>ing inside a function vs <code>return</code>ing?</summary><p><code>echo</code> only prints; <code>return</code> hands the value back to the caller so it can be stored, reused, or passed on.</p></details>
+    <details class="qa"><summary>What is a closure/anonymous function used for?</summary><p>Short, throwaway logic — often passed as a callback to functions like <code>array_map()</code>, <code>usort()</code>, or used for one-off event handlers.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 7 ===================== -->
+<section class="chapter" id="ch7">
+  <div class="chapter-banner banner-array">
+    <div class="num">07</div>
+    <div><h2>Arrays</h2><p>Store many values in one variable</p></div>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 620 170" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="20" width="170" height="130" rx="10" fill="#f1e7fb" stroke="#8a4fd1" stroke-width="2"/>
+      <text x="105" y="42" text-anchor="middle" font-family="Kalam" font-size="14">Indexed</text>
+      <text x="105" y="65" text-anchor="middle" font-family="JetBrains Mono" font-size="11">[0]=>"Tea"</text>
+      <text x="105" y="83" text-anchor="middle" font-family="JetBrains Mono" font-size="11">[1]=>"Coffee"</text>
+      <text x="105" y="101" text-anchor="middle" font-family="JetBrains Mono" font-size="11">[2]=>"Milk"</text>
+      <text x="105" y="125" text-anchor="middle" font-family="Patrick Hand" font-size="11">numeric keys, auto</text>
+
+      <rect x="225" y="20" width="170" height="130" rx="10" fill="#f1e7fb" stroke="#8a4fd1" stroke-width="2"/>
+      <text x="310" y="42" text-anchor="middle" font-family="Kalam" font-size="14">Associative</text>
+      <text x="310" y="65" text-anchor="middle" font-family="JetBrains Mono" font-size="11">"name"=>"Anil"</text>
+      <text x="310" y="83" text-anchor="middle" font-family="JetBrains Mono" font-size="11">"age"=>25</text>
+      <text x="310" y="101" text-anchor="middle" font-family="JetBrains Mono" font-size="11">"city"=>"Delhi"</text>
+      <text x="310" y="125" text-anchor="middle" font-family="Patrick Hand" font-size="11">custom named keys</text>
+
+      <rect x="430" y="20" width="170" height="130" rx="10" fill="#f1e7fb" stroke="#8a4fd1" stroke-width="2"/>
+      <text x="515" y="42" text-anchor="middle" font-family="Kalam" font-size="14">Multidimensional</text>
+      <text x="515" y="65" text-anchor="middle" font-family="JetBrains Mono" font-size="11">[0]=>[..array]</text>
+      <text x="515" y="83" text-anchor="middle" font-family="JetBrains Mono" font-size="11">[1]=>[..array]</text>
+      <text x="515" y="101" text-anchor="middle" font-family="JetBrains Mono" font-size="11">rows of data</text>
+      <text x="515" y="125" text-anchor="middle" font-family="Patrick Hand" font-size="11">array of arrays</text>
+    </svg>
+    <div class="diagram-cap">Fig 7.1 — The three array flavors in PHP</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-array">Indexed arrays</h3>
+    <pre class="code-card"><span class="var">$drinks</span> = [<span class="str">"Tea"</span>, <span class="str">"Coffee"</span>, <span class="str">"Milk"</span>];
+<span class="fn">echo</span> <span class="var">$drinks</span>[<span class="fn">0</span>]; <span class="cmt">// "Tea" — keys start at 0</span></pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-array">Associative arrays</h3>
+    <pre class="code-card"><span class="var">$user</span> = [
+    <span class="str">"name"</span> =&gt; <span class="str">"Anil"</span>,
+    <span class="str">"age"</span>  =&gt; <span class="fn">25</span>,
+    <span class="str">"city"</span> =&gt; <span class="str">"Delhi"</span>
+];
+<span class="fn">echo</span> <span class="var">$user</span>[<span class="str">"name"</span>]; <span class="cmt">// "Anil"</span></pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-array">Multidimensional arrays</h3>
+    <pre class="code-card"><span class="var">$students</span> = [
+    [<span class="str">"name"</span> =&gt; <span class="str">"Anil"</span>,  <span class="str">"marks"</span> =&gt; <span class="fn">90</span>],
+    [<span class="str">"name"</span> =&gt; <span class="str">"Priya"</span>, <span class="str">"marks"</span> =&gt; <span class="fn">85</span>],
+];
+<span class="fn">echo</span> <span class="var">$students</span>[<span class="fn">0</span>][<span class="str">"name"</span>]; <span class="cmt">// "Anil"</span></pre>
+    <div class="sticky">📌 Great for building HTML tables — outer array = rows, inner array = columns of each row.</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-array">foreach loop</h3>
+    <p>Purpose-built for arrays — walks every element automatically, no counter/index needed.</p>
+    <pre class="code-card"><span class="kw">foreach</span> (<span class="var">$drinks</span> <span class="kw">as</span> <span class="var">$drink</span>) {
+    <span class="fn">echo</span> <span class="var">$drink</span> . <span class="str">"&lt;br&gt;"</span>;
+}
+<span class="cmt">// with key => value (associative)</span>
+<span class="kw">foreach</span> (<span class="var">$user</span> <span class="kw">as</span> <span class="var">$key</span> =&gt; <span class="var">$value</span>) {
+    <span class="fn">echo</span> <span class="str">"$key: $value&lt;br&gt;"</span>;
+}</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-array">Add / Remove elements</h3>
+    <table class="tbl">
+      <tr><th>Function</th><th>Effect</th></tr>
+      <tr><td><code>array_push($arr, $val)</code></td><td>Add to the end</td></tr>
+      <tr><td><code>array_pop($arr)</code></td><td>Remove from the end</td></tr>
+      <tr><td><code>array_unshift($arr, $val)</code></td><td>Add to the start</td></tr>
+      <tr><td><code>array_shift($arr)</code></td><td>Remove from the start</td></tr>
+      <tr><td><code>unset($arr[$key])</code></td><td>Remove a specific key</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-array">10 must-know array functions</h3>
+    <table class="tbl">
+      <tr><td><code>count($arr)</code></td><td>Number of elements</td></tr>
+      <tr><td><code>is_array($x)</code></td><td>Check if it's an array</td></tr>
+      <tr><td><code>array_keys($arr)</code></td><td>Get all keys</td></tr>
+      <tr><td><code>array_values($arr)</code></td><td>Get all values (re-indexed)</td></tr>
+      <tr><td><code>in_array($val, $arr)</code></td><td>Check if value exists</td></tr>
+      <tr><td><code>array_merge($a, $b)</code></td><td>Combine two arrays</td></tr>
+      <tr><td><code>array_unique($arr)</code></td><td>Remove duplicate values</td></tr>
+      <tr><td><code>implode(",", $arr)</code></td><td>Array → string</td></tr>
+      <tr><td><code>explode(" ", $str)</code></td><td>String → array</td></tr>
+      <tr><td><code>sort($arr)</code></td><td>Sort ascending</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-array">Type Casting</h3>
+    <pre class="code-card">(<span class="kw">int</span>)<span class="str">"42"</span>;    <span class="cmt">// 42</span>
+(<span class="kw">string</span>)<span class="fn">42</span>;  <span class="cmt">// "42"</span>
+(<span class="kw">array</span>)<span class="var">$obj</span>;  <span class="cmt">// object → array</span>
+(<span class="kw">bool</span>)<span class="fn">1</span>;     <span class="cmt">// true</span></pre>
+  </div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary>Difference between indexed and associative arrays?</summary><p>Indexed arrays use auto-generated numeric keys (0,1,2...); associative arrays use custom, developer-defined string (or mixed) keys.</p></details>
+    <details class="qa"><summary>How do you loop through an array with both key and value?</summary><p><code>foreach ($arr as $key => $value) { ... }</code></p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 8 ===================== -->
+<section class="chapter" id="ch8">
+  <div class="chapter-banner banner-array">
+    <div class="num">08</div>
+    <div><h2>Scope & File Includes</h2><p>Local vs global variables, splitting code across files</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-array">Local vs Global variables</h3>
+    <table class="tbl">
+      <tr><th>Local</th><th>Global</th></tr>
+      <tr><td>Declared inside a function</td><td>Declared outside any function</td></tr>
+      <tr><td>Only accessible inside that function</td><td>Accessible anywhere in the main script</td></tr>
+      <tr><td>Destroyed when function ends</td><td>Lives for the whole script</td></tr>
+    </table>
+    <pre class="code-card"><span class="var">$site</span> = <span class="str">"MyApp"</span>; <span class="cmt">// global</span>
+
+<span class="kw">function</span> <span class="fn">show</span>() {
+    <span class="kw">global</span> <span class="var">$site</span>; <span class="cmt">// pull global var into this scope</span>
+    <span class="fn">echo</span> <span class="var">$site</span>;
+}
+<span class="fn">show</span>();</pre>
+    <div class="sticky pink">📌 Variables made inside a function are <b>local</b> by default — the outside world can't see them unless returned or declared <code>global</code>.</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-array">Including other files</h3>
+    <p>Split code into reusable files (headers, footers, config, functions) and pull them in wherever needed.</p>
+    <table class="tbl">
+      <tr><th>Statement</th><th>If file is missing</th><th>If already included</th></tr>
+      <tr><td><code>include</code></td><td>Warning, script continues</td><td>Includes again</td></tr>
+      <tr><td><code>include_once</code></td><td>Warning, script continues</td><td>Skips (no duplicate)</td></tr>
+      <tr><td><code>require</code></td><td>Fatal error, script stops</td><td>Includes again</td></tr>
+      <tr><td><code>require_once</code></td><td>Fatal error, script stops</td><td>Skips (no duplicate)</td></tr>
+    </table>
+    <pre class="code-card"><span class="kw">require_once</span> <span class="str">"config.php"</span>;
+<span class="kw">include</span> <span class="str">"header.php"</span>;
+    <span class="cmt">// page content here</span>
+<span class="kw">include</span> <span class="str">"footer.php"</span>;</pre>
+    <div class="sticky">📌 Use <code>require_once</code> for critical files like DB config (must exist, must load only once). Use <code>include</code> for optional pieces like a sidebar.</div>
+  </div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary><code>include</code> vs <code>require</code>?</summary><p>Both insert a file's code, but <code>require</code> throws a fatal error and stops the script if the file is missing, while <code>include</code> only warns and keeps running.</p></details>
+    <details class="qa"><summary>How do you access a global variable inside a function?</summary><p>Declare it with the <code>global</code> keyword inside the function, or use the <code>$GLOBALS[]</code> superglobal array.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 9 ===================== -->
+<section class="chapter" id="ch9">
+  <div class="chapter-banner banner-web">
+    <div class="num">09</div>
+    <div><h2>PHP + HTML Forms</h2><p>How the browser sends data to PHP</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-web">Request types</h3>
+    <table class="tbl">
+      <tr><th>Method</th><th>Used for</th></tr>
+      <tr><td>GET</td><td>Fetch/read data — params appear in the URL</td></tr>
+      <tr><td>POST</td><td>Send/create data — params hidden in the request body</td></tr>
+      <tr><td>PUT / PATCH</td><td>Update existing data</td></tr>
+      <tr><td>DELETE</td><td>Remove data</td></tr>
+    </table>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="30" width="150" height="60" rx="8" fill="#fbe6ee" stroke="#d94f7c" stroke-width="2"/>
+      <text x="95" y="65" text-anchor="middle" font-family="Kalam" font-size="14">HTML Form</text>
+
+      <path d="M175 45 H300" stroke="#3a86c8" stroke-width="2" marker-end="url(#arrow5)"/>
+      <text x="180" y="40" font-family="Kalam" font-size="13" fill="#3a86c8">GET → URL?name=Anil</text>
+      <rect x="300" y="15" width="180" height="45" rx="8" fill="#cfe8ff" stroke="#3a86c8"/>
+      <text x="390" y="42" text-anchor="middle" font-family="JetBrains Mono" font-size="11">$_GET['name']</text>
+
+      <path d="M175 75 H300" stroke="#8a4fd1" stroke-width="2" marker-end="url(#arrow5)"/>
+      <text x="180" y="100" font-family="Kalam" font-size="13" fill="#8a4fd1">POST → hidden body</text>
+      <rect x="300" y="80" width="180" height="45" rx="8" fill="#f1e7fb" stroke="#8a4fd1"/>
+      <text x="390" y="107" text-anchor="middle" font-family="JetBrains Mono" font-size="11">$_POST['name']</text>
+
+      <rect x="300" y="145" width="180" height="30" rx="8" fill="#fff3e0" stroke="#d97b1e"/>
+      <text x="390" y="165" text-anchor="middle" font-family="JetBrains Mono" font-size="11">$_REQUEST['name'] (both)</text>
+      <defs><marker id="arrow5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2a4c"/></marker></defs>
+    </svg>
+    <div class="diagram-cap">Fig 9.1 — GET vs POST vs REQUEST</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-web">GET request (form.html → get.php)</h3>
+    <pre class="code-card"><span class="cmt">&lt;!-- form.html --&gt;</span>
+&lt;form action="get.php" method="GET"&gt;
+  &lt;input type="text" name="name"&gt;
+  &lt;button&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</pre>
+    <pre class="code-card"><span class="cmt">// get.php</span>
+<span class="var">$name</span> = <span class="var">$_GET</span>[<span class="str">'name'</span>] ?? <span class="str">''</span>;
+<span class="fn">echo</span> <span class="str">"Hello, $name"</span>;</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-web">POST request</h3>
+    <pre class="code-card">&lt;form action="post.php" method="POST"&gt;
+  &lt;input type="text" name="email"&gt;
+  &lt;button&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+<span class="cmt">// post.php</span>
+<span class="var">$email</span> = <span class="var">$_POST</span>[<span class="str">'email'</span>] ?? <span class="str">''</span>;</pre>
+    <div class="sticky">📌 GET data is visible in the URL (not for passwords!). POST data is hidden in the request body — better for sensitive/large data.</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-web">Superglobal variables</h3>
+    <p>Built-in arrays available everywhere in your script — no <code>global</code> keyword needed.</p>
+    <table class="tbl">
+      <tr><td><code>$_GET</code></td><td>URL query parameters</td></tr>
+      <tr><td><code>$_POST</code></td><td>Form body data</td></tr>
+      <tr><td><code>$_REQUEST</code></td><td>GET + POST + COOKIE combined</td></tr>
+      <tr><td><code>$_SESSION</code></td><td>Session data</td></tr>
+      <tr><td><code>$_COOKIE</code></td><td>Cookie data</td></tr>
+      <tr><td><code>$_FILES</code></td><td>Uploaded file data</td></tr>
+      <tr><td><code>$_SERVER</code></td><td>Server & request info</td></tr>
+      <tr><td><code>$GLOBALS</code></td><td>All global-scope variables</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-web">File uploads ($_FILES)</h3>
+    <pre class="code-card">&lt;form action="upload.php" method="POST" enctype="multipart/form-data"&gt;
+  &lt;input type="file" name="photo"&gt;
+  &lt;button&gt;Upload&lt;/button&gt;
+&lt;/form&gt;
+
+<span class="cmt">// upload.php</span>
+<span class="var">$target</span> = <span class="str">"uploads/"</span> . <span class="var">$_FILES</span>[<span class="str">'photo'</span>][<span class="str">'name'</span>];
+<span class="fn">move_uploaded_file</span>(<span class="var">$_FILES</span>[<span class="str">'photo'</span>][<span class="str">'tmp_name'</span>], <span class="var">$target</span>);</pre>
+    <div class="sticky pink">📌 File upload forms need <code>enctype="multipart/form-data"</code> — easy to forget, and uploads silently fail without it!</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-web">Call a PHP function on button click</h3>
+    <p>PHP is server-side, so a "click" needs a form submit (page reload) or an AJAX/fetch request to trigger PHP.</p>
+    <pre class="code-card">&lt;form method="POST"&gt;
+  &lt;button name="run" value="1"&gt;Run&lt;/button&gt;
+&lt;/form&gt;
+&lt;?php <span class="kw">if</span> (<span class="fn">isset</span>(<span class="var">$_POST</span>[<span class="str">'run'</span>])) { <span class="fn">doSomething</span>(); } ?&gt;</pre>
+  </div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary>Why avoid GET for passwords or sensitive data?</summary><p>GET parameters appear in the URL — visible in browser history, server logs, and can be bookmarked/shared accidentally.</p></details>
+    <details class="qa"><summary>What does <code>$_REQUEST</code> contain?</summary><p>A merge of <code>$_GET</code>, <code>$_POST</code>, and <code>$_COOKIE</code> — convenient but less explicit, so many devs avoid it in production code.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 10 ===================== -->
+<section class="chapter" id="ch10">
+  <div class="chapter-banner banner-web">
+    <div class="num">10</div>
+    <div><h2>Cookies & Sessions</h2><p>Remembering users between requests</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-web">Why? HTTP is stateless</h3>
+    <p>Every page request is independent — the server forgets everything by default. Cookies & sessions are how we make a site "remember" a user (login state, cart, preferences).</p>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 620 190" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="20" width="260" height="150" rx="10" fill="#fbe6ee" stroke="#d94f7c" stroke-width="2"/>
+      <text x="150" y="45" text-anchor="middle" font-family="Kalam" font-size="16">Cookie</text>
+      <text x="30" y="68" font-family="Patrick Hand" font-size="12">• Stored in the browser</text>
+      <text x="30" y="88" font-family="Patrick Hand" font-size="12">• Survives across visits/days</text>
+      <text x="30" y="108" font-family="Patrick Hand" font-size="12">• Small size (~4KB)</text>
+      <text x="30" y="128" font-family="Patrick Hand" font-size="12">• Sent to server on every request</text>
+      <text x="30" y="150" font-family="JetBrains Mono" font-size="11">setcookie('u','anil',time()+86400)</text>
+
+      <rect x="330" y="20" width="270" height="150" rx="10" fill="#f1e7fb" stroke="#8a4fd1" stroke-width="2"/>
+      <text x="465" y="45" text-anchor="middle" font-family="Kalam" font-size="16">Session</text>
+      <text x="340" y="68" font-family="Patrick Hand" font-size="12">• Stored on the server</text>
+      <text x="340" y="88" font-family="Patrick Hand" font-size="12">• Ends when browser closes*</text>
+      <text x="340" y="108" font-family="Patrick Hand" font-size="12">• Can hold larger/complex data</text>
+      <text x="340" y="128" font-family="Patrick Hand" font-size="12">• Browser only keeps a session ID</text>
+      <text x="340" y="150" font-family="JetBrains Mono" font-size="11">$_SESSION['user']='anil';</text>
+    </svg>
+    <div class="diagram-cap">Fig 10.1 — Cookie (client-stored) vs Session (server-stored)</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-web">Cookies</h3>
+    <pre class="code-card"><span class="cmt">// set a cookie — name, value, expiry (seconds)</span>
+<span class="fn">setcookie</span>(<span class="str">"username"</span>, <span class="str">"Anil"</span>, <span class="fn">time</span>() + (<span class="fn">86400</span> * 7));
+
+<span class="cmt">// read a cookie (available from the NEXT request onward)</span>
+<span class="kw">if</span> (<span class="fn">isset</span>(<span class="var">$_COOKIE</span>[<span class="str">"username"</span>])) {
+    <span class="fn">echo</span> <span class="str">"Welcome back, "</span> . <span class="var">$_COOKIE</span>[<span class="str">"username"</span>];
+}
+
+<span class="cmt">// delete a cookie — set expiry in the past</span>
+<span class="fn">setcookie</span>(<span class="str">"username"</span>, <span class="str">""</span>, <span class="fn">time</span>() - <span class="fn">3600</span>);</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-web">Sessions</h3>
+    <pre class="code-card"><span class="fn">session_start</span>(); <span class="cmt">// must be the very first line, before any output</span>
+
+<span class="var">$_SESSION</span>[<span class="str">"user"</span>] = <span class="str">"Anil"</span>;   <span class="cmt">// set</span>
+<span class="fn">echo</span> <span class="var">$_SESSION</span>[<span class="str">"user"</span>];      <span class="cmt">// get</span>
+<span class="fn">unset</span>(<span class="var">$_SESSION</span>[<span class="str">"user"</span>]);   <span class="cmt">// remove one key</span>
+<span class="fn">session_destroy</span>();               <span class="cmt">// end the whole session (logout)</span></pre>
+    <div class="sticky">📌 <code>session_start()</code> must run before ANY HTML/output — even a stray blank line before <code>&lt;?php</code> will break it.</div>
+  </div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary>Where is cookie data stored vs session data?</summary><p>Cookies live in the user's browser; session data lives on the server (browser only holds a small session ID cookie to identify it).</p></details>
+    <details class="qa"><summary>How do you fully log a user out?</summary><p><code>session_start(); $_SESSION = []; session_destroy();</code> — clear the data array, then destroy the session itself.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 11 ===================== -->
+<section class="chapter" id="ch11">
+  <div class="chapter-banner banner-web">
+    <div class="num">11</div>
+    <div><h2>Files, JSON & Date/Time</h2><p>Everyday utility PHP</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-web">Writing & reading files</h3>
+    <pre class="code-card"><span class="cmt">// write (overwrite) a file</span>
+<span class="fn">file_put_contents</span>(<span class="str">"data.txt"</span>, <span class="str">"Hello file!"</span>);
+
+<span class="cmt">// append instead of overwrite</span>
+<span class="fn">file_put_contents</span>(<span class="str">"data.txt"</span>, <span class="str">"more text"</span>, FILE_APPEND);
+
+<span class="cmt">// read whole file</span>
+<span class="var">$content</span> = <span class="fn">file_get_contents</span>(<span class="str">"data.txt"</span>);
+
+<span class="cmt">// list files in a folder</span>
+<span class="var">$files</span> = <span class="fn">array_diff</span>(<span class="fn">scandir</span>(<span class="str">"uploads/"</span>), [<span class="str">'.'</span>, <span class="str">'..'</span>]);
+<span class="kw">foreach</span> (<span class="var">$files</span> <span class="kw">as</span> <span class="var">$f</span>) { <span class="fn">echo</span> <span class="var">$f</span> . <span class="str">"&lt;br&gt;"</span>; }</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-web">JSON</h3>
+    <p>JSON = <b>J</b>ava<b>S</b>cript <b>O</b>bject <b>N</b>otation — a lightweight, text-based format for exchanging data (very common between PHP backend and JS frontend).</p>
+    <pre class="code-card"><span class="var">$data</span> = [<span class="str">"name"</span> =&gt; <span class="str">"Anil"</span>, <span class="str">"age"</span> =&gt; <span class="fn">25</span>];
+
+<span class="var">$json</span> = <span class="fn">json_encode</span>(<span class="var">$data</span>);   <span class="cmt">// PHP array → JSON string</span>
+<span class="fn">echo</span> <span class="var">$json</span>; <span class="cmt">// {"name":"Anil","age":25}</span>
+
+<span class="var">$back</span> = <span class="fn">json_decode</span>(<span class="var">$json</span>, <span class="kw">true</span>); <span class="cmt">// JSON string → PHP array</span>
+<span class="fn">echo</span> <span class="var">$back</span>[<span class="str">"name"</span>]; <span class="cmt">// Anil</span></pre>
+    <div class="sticky">📌 Pass <code>true</code> as the 2nd argument of <code>json_decode()</code> to get an associative array instead of an <code>stdClass</code> object.</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-web">Date & Time</h3>
+    <pre class="code-card"><span class="fn">date_default_timezone_set</span>(<span class="str">"Asia/Kolkata"</span>);
+
+<span class="fn">echo</span> <span class="fn">date</span>(<span class="str">"Y-m-d"</span>);        <span class="cmt">// 2026-07-15</span>
+<span class="fn">echo</span> <span class="fn">date</span>(<span class="str">"H:i:s"</span>);        <span class="cmt">// current time</span>
+<span class="fn">echo</span> <span class="fn">date</span>(<span class="str">"l, d F Y"</span>);    <span class="cmt">// Wednesday, 15 July 2026</span>
+
+<span class="var">$ts</span> = <span class="fn">time</span>();  <span class="cmt">// current UNIX timestamp</span>
+<span class="fn">echo</span> <span class="fn">date</span>(<span class="str">"Y"</span>, <span class="var">$ts</span>);   <span class="cmt">// just the year</span></pre>
+    <table class="tbl">
+      <tr><th>Format</th><th>Meaning</th></tr>
+      <tr><td><code>Y / y</code></td><td>Year (4/2 digit)</td></tr>
+      <tr><td><code>m / n</code></td><td>Month (with/without leading 0)</td></tr>
+      <tr><td><code>d / j</code></td><td>Day (with/without leading 0)</td></tr>
+      <tr><td><code>H:i:s</code></td><td>Hour:Minute:Second (24h)</td></tr>
+      <tr><td><code>l</code></td><td>Full weekday name</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-web">die / exit / return</h3>
+    <table class="tbl">
+      <tr><th>Keyword</th><th>Use</th></tr>
+      <tr><td><code>die("msg")</code></td><td>Stop script, print message — commonly after a failed DB connection</td></tr>
+      <tr><td><code>exit()</code></td><td>Same as die — an alias</td></tr>
+      <tr><td><code>return</code></td><td>Exit a function (or included file) and hand back a value</td></tr>
+    </table>
+  </div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary>Difference between <code>die</code> and <code>return</code>?</summary><p><code>die</code> halts the <b>entire script</b> immediately; <code>return</code> only exits the current function or file scope, letting the rest of the script continue.</p></details>
+    <details class="qa"><summary>Why use JSON between PHP and JavaScript?</summary><p>It's lightweight, human-readable, and natively understood by JS — perfect for AJAX/fetch responses from a PHP API.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 12 ===================== -->
+<section class="chapter" id="ch12">
+  <div class="chapter-banner banner-db">
+    <div class="num">12</div>
+    <div><h2>MySQL Basics</h2><p>Where your data actually lives</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-db">What is a database?</h3>
+    <p>A structured collection of data that <b>persists</b> — unlike a PHP variable/array, it doesn't disappear when the script ends. Almost every real website (users, products, orders) needs one.</p>
+    <ul>
+      <li>MySQL installs automatically with XAMPP.</li>
+      <li>Other engines: PostgreSQL, Oracle, SQL Server, MongoDB.</li>
+      <li>PHP connects to MySQL using either the <b>MySQLi</b> extension or <b>PDO</b>.</li>
+    </ul>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-db">SQL — the language of databases</h3>
+    <table class="tbl">
+      <tr><th>Command</th><th>Does</th></tr>
+      <tr><td><code>CREATE DATABASE db_name;</code></td><td>New database</td></tr>
+      <tr><td><code>CREATE TABLE ...</code></td><td>New table</td></tr>
+      <tr><td><code>INSERT INTO ...</code></td><td>Add a row</td></tr>
+      <tr><td><code>SELECT ... FROM ...</code></td><td>Read rows</td></tr>
+      <tr><td><code>UPDATE ... SET ...</code></td><td>Edit rows</td></tr>
+      <tr><td><code>DELETE FROM ...</code></td><td>Remove rows</td></tr>
+      <tr><td><code>DROP DATABASE / TABLE</code></td><td>Delete permanently</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-db">Create a table</h3>
+    <pre class="code-card"><span class="kw">CREATE TABLE</span> students (
+    id <span class="kw">INT</span> <span class="kw">AUTO_INCREMENT</span> <span class="kw">PRIMARY KEY</span>,
+    name <span class="kw">VARCHAR</span>(<span class="fn">100</span>) <span class="kw">NOT NULL</span>,
+    marks <span class="kw">INT</span>,
+    created_at <span class="kw">TIMESTAMP</span> <span class="kw">DEFAULT</span> <span class="kw">CURRENT_TIMESTAMP</span>
+);</pre>
+    <div class="sticky">📌 <b>PRIMARY KEY</b> uniquely identifies each row. <b>AUTO_INCREMENT</b> means MySQL fills the id in automatically (1, 2, 3...).</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-db">CRUD in raw SQL</h3>
+    <pre class="code-card"><span class="kw">INSERT INTO</span> students (name, marks) <span class="kw">VALUES</span> (<span class="str">'Anil'</span>, <span class="fn">90</span>);
+
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students <span class="kw">WHERE</span> marks &gt; <span class="fn">80</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> students <span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'%an%'</span>;
+
+<span class="kw">UPDATE</span> students <span class="kw">SET</span> marks = <span class="fn">95</span> <span class="kw">WHERE</span> id = <span class="fn">1</span>;
+
+<span class="kw">DELETE FROM</span> students <span class="kw">WHERE</span> id = <span class="fn">1</span>;</pre>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 560 130" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="30" width="110" height="60" rx="8" fill="#e2f6f5" stroke="#1e9a97" stroke-width="2"/>
+      <text x="65" y="65" text-anchor="middle" font-family="Kalam" font-size="14">Create</text>
+      <path d="M120 60 H150" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow6)"/>
+      <rect x="150" y="30" width="110" height="60" rx="8" fill="#e2f6f5" stroke="#1e9a97" stroke-width="2"/>
+      <text x="205" y="65" text-anchor="middle" font-family="Kalam" font-size="14">Read</text>
+      <path d="M260 60 H290" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow6)"/>
+      <rect x="290" y="30" width="110" height="60" rx="8" fill="#e2f6f5" stroke="#1e9a97" stroke-width="2"/>
+      <text x="345" y="65" text-anchor="middle" font-family="Kalam" font-size="14">Update</text>
+      <path d="M400 60 H430" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow6)"/>
+      <rect x="430" y="30" width="110" height="60" rx="8" fill="#e2f6f5" stroke="#1e9a97" stroke-width="2"/>
+      <text x="485" y="65" text-anchor="middle" font-family="Kalam" font-size="14">Delete</text>
+      <defs><marker id="arrow6" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2a4c"/></marker></defs>
+    </svg>
+    <div class="diagram-cap">Fig 12.1 — CRUD: the 4 operations behind almost every app feature</div>
+  </div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary>What does a PRIMARY KEY guarantee?</summary><p>Every value in that column is unique and never NULL — it's the row's unique identifier.</p></details>
+    <details class="qa"><summary>Difference between <code>DELETE</code> and <code>DROP</code>?</summary><p><code>DELETE</code> removes rows (data) but keeps the table structure; <code>DROP</code> removes the entire table or database, structure included.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 13 ===================== -->
+<section class="chapter" id="ch13">
+  <div class="chapter-banner banner-db">
+    <div class="num">13</div>
+    <div><h2>PHP + MySQL</h2><p>Connecting with MySQLi & PDO</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-db">Two ways to connect</h3>
+    <table class="tbl">
+      <tr><th>MySQLi</th><th>PDO</th></tr>
+      <tr><td>Works with MySQL only</td><td>Works with 12+ databases (MySQL, Postgres, SQLite...)</td></tr>
+      <tr><td>Procedural or OOP style</td><td>OOP only</td></tr>
+      <tr><td>No named parameters</td><td>Supports named placeholders</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-db">Connect with MySQLi</h3>
+    <pre class="code-card"><span class="var">$conn</span> = <span class="kw">new</span> <span class="fn">mysqli</span>(<span class="str">"localhost"</span>, <span class="str">"root"</span>, <span class="str">""</span>, <span class="str">"school_db"</span>);
+<span class="kw">if</span> (<span class="var">$conn</span>-&gt;connect_error) {
+    <span class="fn">die</span>(<span class="str">"Connection failed: "</span> . <span class="var">$conn</span>-&gt;connect_error);
+}</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-db">Connect with PDO</h3>
+    <pre class="code-card"><span class="kw">try</span> {
+    <span class="var">$pdo</span> = <span class="kw">new</span> <span class="fn">PDO</span>(<span class="str">"mysql:host=localhost;dbname=school_db"</span>, <span class="str">"root"</span>, <span class="str">""</span>);
+    <span class="var">$pdo</span>-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} <span class="kw">catch</span> (PDOException <span class="var">$e</span>) {
+    <span class="fn">die</span>(<span class="str">"Connection failed: "</span> . <span class="var">$e</span>-&gt;getMessage());
+}</pre>
+    <div class="sticky">📌 Save connection code in one <code>config.php</code> and <code>require_once</code> it everywhere — never repeat DB credentials across files.</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-db">Insert data (PDO — prepared statement)</h3>
+    <p>Always use <b>prepared statements</b> with placeholders — never insert raw <code>$_POST</code> directly into SQL (prevents <b>SQL Injection</b>).</p>
+    <pre class="code-card"><span class="var">$stmt</span> = <span class="var">$pdo</span>-&gt;prepare(<span class="str">"INSERT INTO students (name, marks) VALUES (?, ?)"</span>);
+<span class="var">$stmt</span>-&gt;execute([<span class="var">$_POST</span>[<span class="str">'name'</span>], <span class="var">$_POST</span>[<span class="str">'marks'</span>]]);
+<span class="fn">echo</span> <span class="str">"Inserted successfully"</span>;</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-db">Read / display data</h3>
+    <pre class="code-card"><span class="var">$stmt</span> = <span class="var">$pdo</span>-&gt;query(<span class="str">"SELECT * FROM students"</span>);
+<span class="kw">foreach</span> (<span class="var">$stmt</span> <span class="kw">as</span> <span class="var">$row</span>) {
+    <span class="fn">echo</span> <span class="str">"&lt;tr&gt;&lt;td&gt;"</span> . <span class="var">$row</span>[<span class="str">'name'</span>] . <span class="str">"&lt;/td&gt;&lt;td&gt;"</span> . <span class="var">$row</span>[<span class="str">'marks'</span>] . <span class="str">"&lt;/td&gt;&lt;/tr&gt;"</span>;
+}</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-db">Update & delete</h3>
+    <pre class="code-card"><span class="cmt">// update</span>
+<span class="var">$stmt</span> = <span class="var">$pdo</span>-&gt;prepare(<span class="str">"UPDATE students SET marks=? WHERE id=?"</span>);
+<span class="var">$stmt</span>-&gt;execute([<span class="fn">95</span>, <span class="fn">1</span>]);
+
+<span class="cmt">// delete</span>
+<span class="var">$stmt</span> = <span class="var">$pdo</span>-&gt;prepare(<span class="str">"DELETE FROM students WHERE id=?"</span>);
+<span class="var">$stmt</span>-&gt;execute([<span class="fn">1</span>]);</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-db">Search with LIKE</h3>
+    <pre class="code-card"><span class="var">$search</span> = <span class="str">"%"</span> . <span class="var">$_GET</span>[<span class="str">'q'</span>] . <span class="str">"%"</span>;
+<span class="var">$stmt</span> = <span class="var">$pdo</span>-&gt;prepare(<span class="str">"SELECT * FROM students WHERE name LIKE ?"</span>);
+<span class="var">$stmt</span>-&gt;execute([<span class="var">$search</span>]);</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-db">Populate a dropdown from MySQL</h3>
+    <pre class="code-card">&lt;select name="student"&gt;
+&lt;?php <span class="kw">foreach</span> (<span class="var">$pdo</span>-&gt;query(<span class="str">"SELECT id,name FROM students"</span>) <span class="kw">as</span> <span class="var">$row</span>): ?&gt;
+  &lt;option value="&lt;?= <span class="var">$row</span>['id'] ?&gt;"&gt;&lt;?= <span class="var">$row</span>['name'] ?&gt;&lt;/option&gt;
+&lt;?php <span class="kw">endforeach</span>; ?&gt;
+&lt;/select&gt;</pre>
+  </div>
+
+  <div class="sticky pink">🔒 <b>Security rule #1:</b> Never build SQL with string concatenation from user input (<code>"...WHERE id=" . $_GET['id']</code>) — that's the classic SQL Injection hole. Always use <code>?</code> placeholders + <code>execute([...])</code>.</div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary>Why prefer PDO/prepared statements over raw queries?</summary><p>Prepared statements separate SQL structure from data, which prevents SQL injection and also improves performance for repeated queries.</p></details>
+    <details class="qa"><summary>MySQLi vs PDO — which to pick?</summary><p>PDO if the project might switch databases or you want named parameters + OOP consistency; MySQLi is fine for MySQL-only, simpler projects.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 14 ===================== -->
+<section class="chapter" id="ch14">
+  <div class="chapter-banner banner-oop">
+    <div class="num">14</div>
+    <div><h2>OOP — Core Concepts</h2><p>Object-Oriented Programming in PHP</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">Why OOP?</h3>
+    <ul>
+      <li>Organizes code around real-world "things" (classes & objects) instead of loose functions</li>
+      <li>Easier to manage, reuse, and secure as apps grow</li>
+      <li>PHP supports both Procedural and OOP — modern frameworks (Laravel etc.) are OOP-first</li>
+    </ul>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">Class & Object</h3>
+    <p>A <b>class</b> is a blueprint (template) defining properties & methods. An <b>object</b> is an actual instance/copy built from that blueprint — you can create many objects from one class.</p>
+    <pre class="code-card"><span class="kw">class</span> <span class="fn">Car</span> {
+    <span class="kw">public</span> <span class="var">$color</span>;
+    <span class="kw">public function</span> <span class="fn">honk</span>() { <span class="fn">echo</span> <span class="str">"Beep!"</span>; }
+}
+<span class="var">$myCar</span> = <span class="kw">new</span> <span class="fn">Car</span>();      <span class="cmt">// object</span>
+<span class="var">$myCar</span>-&gt;color = <span class="str">"Red"</span>;
+<span class="var">$myCar</span>-&gt;honk();</pre>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="30" width="150" height="120" rx="10" fill="#e9e9fb" stroke="#4a4fc4" stroke-width="2"/>
+      <text x="95" y="55" text-anchor="middle" font-family="Kalam" font-size="15">class Car</text>
+      <text x="95" y="78" text-anchor="middle" font-family="Patrick Hand" font-size="11">blueprint</text>
+      <text x="30" y="100" font-family="JetBrains Mono" font-size="10">$color</text>
+      <text x="30" y="118" font-family="JetBrains Mono" font-size="10">$brand</text>
+      <text x="30" y="136" font-family="JetBrains Mono" font-size="10">honk()</text>
+
+      <path d="M170 90 H230" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow7)"/>
+      <text x="175" y="80" font-family="Kalam" font-size="11" fill="#4a4fc4">new Car()</text>
+
+      <rect x="230" y="20" width="110" height="60" rx="8" fill="#e9e9fb" stroke="#4a4fc4" stroke-width="2"/>
+      <text x="285" y="45" text-anchor="middle" font-family="JetBrains Mono" font-size="10">$car1</text>
+      <text x="285" y="62" text-anchor="middle" font-family="Patrick Hand" font-size="10">Red</text>
+
+      <rect x="230" y="100" width="110" height="60" rx="8" fill="#e9e9fb" stroke="#4a4fc4" stroke-width="2"/>
+      <text x="285" y="125" text-anchor="middle" font-family="JetBrains Mono" font-size="10">$car2</text>
+      <text x="285" y="142" text-anchor="middle" font-family="Patrick Hand" font-size="10">Blue</text>
+
+      <text x="380" y="55" font-family="Patrick Hand" font-size="12" fill="#4a4fc4">Same blueprint,</text>
+      <text x="380" y="72" font-family="Patrick Hand" font-size="12" fill="#4a4fc4">independent objects</text>
+      <text x="380" y="130" font-family="Patrick Hand" font-size="12" fill="#4a4fc4">each with its own</text>
+      <text x="380" y="147" font-family="Patrick Hand" font-size="12" fill="#4a4fc4">property values</text>
+      <defs><marker id="arrow7" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2a4c"/></marker></defs>
+    </svg>
+    <div class="diagram-cap">Fig 14.1 — One class, many independent objects</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">Properties & Constructor</h3>
+    <pre class="code-card"><span class="kw">class</span> <span class="fn">Student</span> {
+    <span class="kw">public</span> <span class="var">$name</span>;
+    <span class="kw">public</span> <span class="var">$marks</span>;
+
+    <span class="kw">public function</span> <span class="fn">__construct</span>(<span class="var">$name</span>, <span class="var">$marks</span>) {
+        <span class="var">$this</span>-&gt;name  = <span class="var">$name</span>;
+        <span class="var">$this</span>-&gt;marks = <span class="var">$marks</span>;
+    }
+}
+<span class="var">$s1</span> = <span class="kw">new</span> <span class="fn">Student</span>(<span class="str">"Anil"</span>, <span class="fn">90</span>); <span class="cmt">// constructor runs automatically</span></pre>
+    <div class="sticky">📌 <code>__construct()</code> is a fixed magic method name — it fires automatically the instant an object is created with <code>new</code>.</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">Inheritance</h3>
+    <p>A child class inherits properties/methods from a parent — models "is-a" relationships, avoids repeating shared logic.</p>
+    <pre class="code-card"><span class="kw">class</span> <span class="fn">Animal</span> {
+    <span class="kw">public function</span> <span class="fn">eat</span>() { <span class="fn">echo</span> <span class="str">"Eating..."</span>; }
+}
+<span class="kw">class</span> <span class="fn">Dog</span> <span class="kw">extends</span> <span class="fn">Animal</span> {
+    <span class="kw">public function</span> <span class="fn">bark</span>() { <span class="fn">echo</span> <span class="str">"Woof!"</span>; }
+}
+<span class="var">$d</span> = <span class="kw">new</span> <span class="fn">Dog</span>();
+<span class="var">$d</span>-&gt;eat();  <span class="cmt">// inherited from Animal</span>
+<span class="var">$d</span>-&gt;bark(); <span class="cmt">// defined in Dog</span></pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">Access Modifiers</h3>
+    <table class="tbl">
+      <tr><th>Modifier</th><th>Accessible from</th></tr>
+      <tr><td><code>public</code></td><td>Anywhere (default)</td></tr>
+      <tr><td><code>protected</code></td><td>The class itself + child classes</td></tr>
+      <tr><td><code>private</code></td><td>Only inside the exact class it's declared in</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">Constants & Static members</h3>
+    <pre class="code-card"><span class="kw">class</span> <span class="fn">Config</span> {
+    <span class="kw">const</span> VERSION = <span class="str">"1.0"</span>;         <span class="cmt">// class constant</span>
+    <span class="kw">public static</span> <span class="var">$count</span> = <span class="fn">0</span>;    <span class="cmt">// shared across all objects</span>
+
+    <span class="kw">public static function</span> <span class="fn">increment</span>() { <span class="var">self</span>::$count++; }
+}
+<span class="fn">echo</span> Config::VERSION;
+Config::<span class="fn">increment</span>();
+<span class="fn">echo</span> Config::$count;</pre>
+    <div class="sticky">📌 <code>static</code> properties/methods belong to the <b>class itself</b>, not to any one object — accessed with <code>::</code> instead of <code>-&gt;</code>.</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">Abstract class vs Interface</h3>
+    <table class="tbl">
+      <tr><th>Abstract Class</th><th>Interface</th></tr>
+      <tr><td>Can have both implemented + abstract methods</td><td>Only method signatures, no logic</td></tr>
+      <tr><td>A class can extend only ONE abstract class</td><td>A class can implement MANY interfaces</td></tr>
+      <tr><td>Can have properties</td><td>Cannot have properties (only constants)</td></tr>
+    </table>
+    <pre class="code-card"><span class="kw">abstract class</span> <span class="fn">Shape</span> {
+    <span class="kw">abstract public function</span> <span class="fn">area</span>();
+}
+<span class="kw">interface</span> <span class="fn">Drawable</span> {
+    <span class="kw">public function</span> <span class="fn">draw</span>();
+}
+<span class="kw">class</span> <span class="fn">Circle</span> <span class="kw">extends</span> <span class="fn">Shape</span> <span class="kw">implements</span> <span class="fn">Drawable</span> {
+    <span class="kw">public function</span> <span class="fn">area</span>() { <span class="kw">return</span> <span class="fn">3.14</span> * <span class="fn">25</span>; }
+    <span class="kw">public function</span> <span class="fn">draw</span>()  { <span class="fn">echo</span> <span class="str">"Drawing circle"</span>; }
+}</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">Traits</h3>
+    <p>Reusable chunks of methods you can "mix in" to a class — solves the problem that PHP classes can only extend one parent.</p>
+    <pre class="code-card"><span class="kw">trait</span> <span class="fn">Logger</span> {
+    <span class="kw">public function</span> <span class="fn">log</span>(<span class="var">$msg</span>) { <span class="fn">echo</span> <span class="str">"[LOG] $msg"</span>; }
+}
+<span class="kw">class</span> <span class="fn">Order</span> {
+    <span class="kw">use</span> <span class="fn">Logger</span>;
+}
+(<span class="kw">new</span> <span class="fn">Order</span>())-&gt;log(<span class="str">"Order created"</span>);</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">Namespace</h3>
+    <p>Groups related classes together and prevents naming collisions when different files/libraries use the same class name.</p>
+    <pre class="code-card"><span class="cmt">// file: App/Models/User.php</span>
+<span class="kw">namespace</span> App\Models;
+<span class="kw">class</span> <span class="fn">User</span> { }
+
+<span class="cmt">// usage elsewhere</span>
+<span class="kw">use</span> App\Models\User;
+<span class="var">$u</span> = <span class="kw">new</span> <span class="fn">User</span>();</pre>
+  </div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary>Difference between abstract class and interface?</summary><p>An abstract class can mix implemented and unimplemented methods and supports single inheritance; an interface only declares method signatures and a class can implement multiple interfaces.</p></details>
+    <details class="qa"><summary>What is Late Static Binding?</summary><p>Using <code>static::</code> instead of <code>self::</code> so that a method resolves to the calling child class, not the class it was originally defined in.</p></details>
+    <details class="qa"><summary>Why use Traits instead of just inheritance?</summary><p>PHP classes support only single inheritance; traits let you share the same method logic across unrelated classes without forcing a parent-child relationship.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 15 ===================== -->
+<section class="chapter" id="ch15">
+  <div class="chapter-banner banner-oop">
+    <div class="num">15</div>
+    <div><h2>OOP — Advanced</h2><p>Magic methods, chaining, type hinting, autoload</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">Magic Methods</h3>
+    <p>Special methods (always start with <code>__</code>) that PHP calls automatically on certain actions — you never call them directly.</p>
+    <table class="tbl">
+      <tr><th>Method</th><th>Fires when...</th></tr>
+      <tr><td><code>__construct()</code></td><td>An object is created</td></tr>
+      <tr><td><code>__destruct()</code></td><td>The object is destroyed / script ends</td></tr>
+      <tr><td><code>__get($name)</code></td><td>Reading an inaccessible/undefined property</td></tr>
+      <tr><td><code>__set($name,$val)</code></td><td>Writing to an inaccessible/undefined property</td></tr>
+      <tr><td><code>__call($name,$args)</code></td><td>Calling an undefined/inaccessible method</td></tr>
+      <tr><td><code>__invoke()</code></td><td>The object itself is called like a function</td></tr>
+      <tr><td><code>__toString()</code></td><td>The object is used as a string (e.g. echoed)</td></tr>
+    </table>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 620 130" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="30" width="130" height="55" rx="8" fill="#e9e9fb" stroke="#4a4fc4" stroke-width="2"/>
+      <text x="75" y="62" text-anchor="middle" font-family="JetBrains Mono" font-size="11">__construct</text>
+      <path d="M140 57 H185" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow8)"/>
+      <text x="145" y="47" font-family="Patrick Hand" font-size="10">object born</text>
+
+      <rect x="185" y="30" width="130" height="55" rx="8" fill="#e9e9fb" stroke="#4a4fc4" stroke-width="2"/>
+      <text x="250" y="62" text-anchor="middle" font-family="JetBrains Mono" font-size="11">object in use</text>
+      <path d="M315 57 H360" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrow8)"/>
+      <text x="320" y="47" font-family="Patrick Hand" font-size="10">__get/__set/__call</text>
+
+      <rect x="360" y="30" width="130" height="55" rx="8" fill="#e9e9fb" stroke="#4a4fc4" stroke-width="2"/>
+      <text x="425" y="62" text-anchor="middle" font-family="JetBrains Mono" font-size="11">__destruct</text>
+      <text x="400" y="20" font-family="Patrick Hand" font-size="10" fill="#4a4fc4">script/object ends</text>
+      <defs><marker id="arrow8" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2a4c"/></marker></defs>
+    </svg>
+    <div class="diagram-cap">Fig 15.1 — Lifecycle of magic methods around an object</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">__get / __set example</h3>
+    <pre class="code-card"><span class="kw">class</span> <span class="fn">Magic</span> {
+    <span class="kw">private</span> <span class="var">$data</span> = [];
+    <span class="kw">public function</span> <span class="fn">__get</span>(<span class="var">$name</span>)        { <span class="kw">return</span> <span class="var">$this</span>-&gt;data[<span class="var">$name</span>] ?? <span class="kw">null</span>; }
+    <span class="kw">public function</span> <span class="fn">__set</span>(<span class="var">$name</span>, <span class="var">$val</span>) { <span class="var">$this</span>-&gt;data[<span class="var">$name</span>] = <span class="var">$val</span>; }
+}
+<span class="var">$m</span> = <span class="kw">new</span> <span class="fn">Magic</span>();
+<span class="var">$m</span>-&gt;color = <span class="str">"blue"</span>; <span class="cmt">// triggers __set</span>
+<span class="fn">echo</span> <span class="var">$m</span>-&gt;color;      <span class="cmt">// triggers __get → "blue"</span></pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">Method Chaining</h3>
+    <p>Each method returns <code>$this</code>, letting you call multiple methods in one fluent line.</p>
+    <pre class="code-card"><span class="kw">class</span> <span class="fn">QueryBuilder</span> {
+    <span class="kw">private</span> <span class="var">$parts</span> = [];
+    <span class="kw">public function</span> <span class="fn">select</span>(<span class="var">$c</span>) { <span class="var">$this</span>-&gt;parts[] = <span class="str">"SELECT $c"</span>; <span class="kw">return</span> <span class="var">$this</span>; }
+    <span class="kw">public function</span> <span class="fn">from</span>(<span class="var">$t</span>)   { <span class="var">$this</span>-&gt;parts[] = <span class="str">"FROM $t"</span>;   <span class="kw">return</span> <span class="var">$this</span>; }
+    <span class="kw">public function</span> <span class="fn">get</span>()       { <span class="kw">return</span> <span class="fn">implode</span>(<span class="str">" "</span>, <span class="var">$this</span>-&gt;parts); }
+}
+<span class="fn">echo</span> (<span class="kw">new</span> <span class="fn">QueryBuilder</span>())-&gt;select(<span class="str">"*"</span>)-&gt;from(<span class="str">"students"</span>)-&gt;get();</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">Type Hinting</h3>
+    <p>Declaring the expected type of a parameter or return value — PHP throws a clear error early instead of failing mysteriously later.</p>
+    <pre class="code-card"><span class="kw">function</span> <span class="fn">addNumbers</span>(<span class="kw">int</span> <span class="var">$a</span>, <span class="kw">int</span> <span class="var">$b</span>): <span class="kw">int</span> {
+    <span class="kw">return</span> <span class="var">$a</span> + <span class="var">$b</span>;
+}
+<span class="kw">function</span> <span class="fn">greetUser</span>(<span class="fn">User</span> <span class="var">$user</span>): <span class="kw">void</span> { <span class="fn">echo</span> <span class="str">"Hi "</span> . <span class="var">$user</span>-&gt;name; }</pre>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-oop">Autoloading classes</h3>
+    <p>Instead of manually <code>require</code>-ing every class file, register an autoloader that loads a class file automatically the first time it's used.</p>
+    <pre class="code-card"><span class="fn">spl_autoload_register</span>(<span class="kw">function</span>(<span class="var">$class</span>) {
+    <span class="kw">require</span> <span class="str">"classes/$class.php"</span>;
+});
+<span class="var">$s</span> = <span class="kw">new</span> <span class="fn">Student</span>(); <span class="cmt">// auto-loads classes/Student.php</span></pre>
+    <div class="sticky">📌 The old <code>__autoload()</code> magic function is deprecated — always use <code>spl_autoload_register()</code> in modern PHP.</div>
+  </div>
+
+  <div class="qa-block">
+    <h4>💬 Interview Questions</h4>
+    <details class="qa"><summary>What triggers <code>__get()</code> and <code>__set()</code>?</summary><p>Accessing or assigning a property that is <b>private/protected or doesn't exist</b> from outside the class — public properties never trigger them.</p></details>
+    <details class="qa"><summary>How does method chaining work internally?</summary><p>Every chainable method must explicitly <code>return $this;</code> at the end, so the next <code>-&gt;method()</code> call has an object to run against.</p></details>
+  </div>
+</section>
+
+<!-- ===================== CHAPTER 16 ===================== -->
+<section class="chapter" id="ch16">
+  <div class="chapter-banner banner-ref">
+    <div class="num">16</div>
+    <div><h2>Quick Reference</h2><p>Everything on one last page — for revision the night before</p></div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-ref">Superglobals cheat table</h3>
+    <table class="tbl">
+      <tr><td><code>$_GET</code></td><td>URL parameters</td></tr>
+      <tr><td><code>$_POST</code></td><td>Form body data</td></tr>
+      <tr><td><code>$_SESSION</code></td><td>Server-side per-user storage</td></tr>
+      <tr><td><code>$_COOKIE</code></td><td>Browser-side storage</td></tr>
+      <tr><td><code>$_FILES</code></td><td>Uploaded files</td></tr>
+      <tr><td><code>$_SERVER</code></td><td>Server/request info (e.g. <code>$_SERVER['REQUEST_METHOD']</code>)</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-ref">String functions</h3>
+    <table class="tbl">
+      <tr><td><code>strlen($s)</code></td><td>Length</td></tr>
+      <tr><td><code>strtoupper() / strtolower()</code></td><td>Case conversion</td></tr>
+      <tr><td><code>trim($s)</code></td><td>Remove whitespace ends</td></tr>
+      <tr><td><code>str_replace($find,$rep,$s)</code></td><td>Replace text</td></tr>
+      <tr><td><code>substr($s,$start,$len)</code></td><td>Extract part of a string</td></tr>
+      <tr><td><code>str_contains($s,$needle)</code></td><td>Check substring exists (PHP 8+)</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-ref">Array functions</h3>
+    <table class="tbl">
+      <tr><td><code>count()</code></td><td>Element count</td></tr>
+      <tr><td><code>array_map($fn,$arr)</code></td><td>Transform every element</td></tr>
+      <tr><td><code>array_filter($arr,$fn)</code></td><td>Keep matching elements</td></tr>
+      <tr><td><code>array_reduce($arr,$fn)</code></td><td>Fold to a single value</td></tr>
+      <tr><td><code>sort() / rsort()</code></td><td>Sort ascending / descending</td></tr>
+      <tr><td><code>asort() / ksort()</code></td><td>Sort keeping keys, by value / by key</td></tr>
+    </table>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-ref">Full request → response flow</h3>
+  </div>
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="70" width="110" height="55" rx="8" fill="#cfe8ff" stroke="#3a86c8" stroke-width="2"/>
+      <text x="65" y="102" text-anchor="middle" font-family="Kalam" font-size="12">Browser</text>
+      <path d="M120 97 H165" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrowF)"/>
+
+      <rect x="165" y="70" width="120" height="55" rx="8" fill="#fbe6ee" stroke="#d94f7c" stroke-width="2"/>
+      <text x="225" y="95" text-anchor="middle" font-family="Kalam" font-size="12">Form / URL</text>
+      <text x="225" y="112" text-anchor="middle" font-family="Patrick Hand" font-size="10">GET / POST</text>
+      <path d="M285 97 H330" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrowF)"/>
+
+      <rect x="330" y="70" width="120" height="55" rx="8" fill="#fcecd9" stroke="#d97b1e" stroke-width="2"/>
+      <text x="390" y="95" text-anchor="middle" font-family="Kalam" font-size="12">PHP Script</text>
+      <text x="390" y="112" text-anchor="middle" font-family="Patrick Hand" font-size="10">logic + functions</text>
+      <path d="M390 70 V30" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrowF)"/>
+
+      <rect x="330" y="0" width="120" height="30" rx="6" fill="#e2f6f5" stroke="#1e9a97"/>
+      <text x="390" y="19" text-anchor="middle" font-family="JetBrains Mono" font-size="10">MySQL DB</text>
+
+      <path d="M450 97 H495" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrowF)"/>
+      <rect x="495" y="70" width="90" height="55" rx="8" fill="#e9e9fb" stroke="#4a4fc4" stroke-width="2"/>
+      <text x="540" y="102" text-anchor="middle" font-family="Kalam" font-size="12">HTML out</text>
+      <path d="M585 97 H630" stroke="#2b2a4c" stroke-width="2" marker-end="url(#arrowF)"/>
+
+      <rect x="630" y="70" width="60" height="55" rx="8" fill="#c3f0ca" stroke="#2f9e5b" stroke-width="2"/>
+      <text x="660" y="102" text-anchor="middle" font-family="Kalam" font-size="11">Page ✔</text>
+      <defs><marker id="arrowF" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2b2a4c"/></marker></defs>
+    </svg>
+    <div class="diagram-cap">Fig 16.1 — The complete PHP web-app cycle, start to finish</div>
+  </div>
+
+  <div class="topic">
+    <h3 class="th-ref">Top interview questions — rapid fire</h3>
+    <details class="qa"><summary>What does PHP stand for?</summary><p>Hypertext Preprocessor (recursive acronym).</p></details>
+    <details class="qa"><summary>Loosely typed vs strictly typed?</summary><p>PHP is loosely typed by default — variable types are inferred and can change; <code>declare(strict_types=1)</code> enables strict type checking per file.</p></details>
+    <details class="qa"><summary>What is the difference between <code>isset()</code> and <code>empty()</code>?</summary><p><code>isset()</code> checks if a variable exists and is not null; <code>empty()</code> checks if a variable is "falsy" (0, "", null, false, unset).</p></details>
+    <details class="qa"><summary>What is Composer?</summary><p>PHP's dependency/package manager — installs and autoloads third-party libraries (like npm for Node.js).</p></details>
+    <details class="qa"><summary>How do you prevent SQL Injection?</summary><p>Use prepared statements with bound parameters (PDO/MySQLi) instead of concatenating raw user input into SQL strings.</p></details>
+    <details class="qa"><summary>What is Composer's autoload vs <code>spl_autoload_register()</code>?</summary><p>Composer generates a highly optimized autoloader (PSR-4 standard) from your project's namespace structure; <code>spl_autoload_register()</code> is the lower-level PHP mechanism Composer builds on top of.</p></details>
+  </div>
+
+  <div class="sticky green" style="max-width:640px;">🎓 <b>You made it through the whole notebook!</b> Next step: build one small real project (e.g. a student management system with login, CRUD, and MySQL) — it ties every chapter together.</div>
+</section>
+
+<footer class="notebook">— end of notebook · made for you to study, print, or keep on your desktop —</footer>
+
+</main>
+</body>
+</html>
